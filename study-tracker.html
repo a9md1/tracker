@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>الاختبارات النهائية</title>
+<meta name="claude:search" content="Arabic RTL study tracker for final exams, grade 11 science track 2026/2027. Per-subject task tables with checkboxes, automatic progress percentages and an exam schedule. Looks like a Notion workspace in dark mode.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--fg:#37352f;--mu:#8a8a85;--bd:#e3e2de;--hv:#f1f1ef;--cal:#e8eef7;--rest:#f6efd9;--ac:#2383e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#191919;--fg:#ebebeb;--mu:#9b9b9b;--bd:#373737;--hv:#252525;--cal:#243247;--rest:#4a3f22}}
+:root[data-theme="dark"]{--bg:#191919;--fg:#ebebeb;--mu:#9b9b9b;--bd:#373737;--hv:#252525;--cal:#243247;--rest:#4a3f22}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.cover{height:110px;background:linear-gradient(#cfd0d2 0 30%,#2f5bd8 30% 62%,#d33 62%)}
+.w{max-width:760px;margin:0 auto;padding:0 18px 80px}
+.ic{font-size:56px;line-height:1;margin:-28px 0 14px}
+h1{font-size:34px;margin:8px 0 18px}h2{font-size:19px;margin:30px 0 8px}
+.crumb{font-size:13px;color:var(--mu);padding:14px 0 4px}.crumb a:hover{text-decoration:underline}
+.call{background:var(--cal);border-radius:6px;padding:14px 18px;margin:12px 0}
+.call b{display:block;margin-bottom:6px}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:400;color:var(--mu);text-align:right;padding:6px 8px;border-bottom:1px solid var(--bd);white-space:nowrap}
+td{padding:7px 8px;border-bottom:1px solid var(--bd)}
+tr.rest td{background:var(--rest);font-weight:600}
+.ex td:last-child{font-weight:700}
+details{margin:18px 0}summary{cursor:pointer;font-weight:700;list-style:none;padding:4px 0}
+summary::before{content:"▾ "}details:not([open]) summary::before{content:"◂ "}
+.t td.c,.t th.c{width:56px;text-align:center}.t td.p{width:70px;color:var(--mu)}
+.t tr.d td:first-child{color:var(--mu)}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--ac);cursor:pointer}
+.list a{display:block;padding:5px 6px;border-radius:4px}.list a:hover{background:var(--hv)}
+.bar{height:6px;border-radius:3px;background:var(--bd);min-width:60px}.bar i{display:block;height:100%;border-radius:3px;background:var(--ac)}
+.note{color:var(--mu);font-size:13px}
+</style></head><body><div id="app"></div>
+<script>
+const D=`
+@@math|الرياضيات|🧮|
+## الوحدة 1 · الأعداد الحقيقية
+الجذور والتعبيرات الجذرية|1|1
+الأسس النسبية|9|1
+حل المعادلات|14|1
+## الوحدة 2 · الدوال الحقيقية
+مجال الدالة|21|0
+الدوال التربيعية ونمذجتها|26|0
+الدوال التربيعية والقطوع المكافئة|28|0
+المعكوسات ودوال الجذر التربيعي|34|0
+حل المتباينات|38|0
+## الوحدة 3 · كثيرات الحدود
+دوال القوى ومعكوساتها|47|0
+الدوال الحدودية|51|0
+العوامل الخطية لكثيرات الحدود|53|0
+قسمة كثيرات الحدود|56|0
+حل معادلات كثيرات الحدود|62|0
+## الوحدة 4 · الدوال الأسية واللوغاريتمية
+استكشاف النماذج الأسية|71|0
+الدوال الأسية وتمثيلها بيانيا|74|0
+الدوال اللوغاريتمية وتمثيلها بيانيا|79|0
+خواص اللوغاريتمات|84|0
+المعادلات الأسية واللوغاريتمية|87|0
+اللوغاريتم الطبيعي|94|0
+## الوحدة 5 · المتجهات
+المتجه في المستوى|98|1
+جمع المتجهات وطرحها|103|1
+الضرب الداخلي|107|1
+## الوحدة 6 · الإحصاء
+المجتمع الإحصائي والمعاينة|114|1
+العينات|117|1
+القاعدة التجريبية|121|1
+القيمة المعيارية|124|1
+@@islam|التربية الإسلامية|🕌|
+## 01 · العقيدة
+التمائم والطيرة|1|1
+الكهانة والعرافة والتبرك|4|1
+السحر|9|1
+الظن بالله تعالى وأنواعه|12|1
+## 02 · الحديث الشريف وعلومه
+الصحيحان ومكانتهما|14|1
+أصحاب السنن الأربعة (أبو داود…)|17|1
+من كبائر الذنوب|20|1
+## 03 · السيرة والتراجم
+محمد صلى الله عليه وسلم ال…|24|0
+شخصية الرسول صلى الله عليه…|28|0
+الرسول صلى الله عليه وسلم ا…|31|0
+## 04 · الفقه
+أحكام الزواج في الإسلام|34|0
+موانع الزواج|37|0
+أسس اختيار الزوج والزوجة وح…|39|0
+## 05 · التهذيب
+القيم التربوية في الإسلام|44|0
+الأخوة الإسلامية والحب في الله…|47|0
+حسن اختيار الصديق الصالح|50|0
+## 06 · الثقافة الإسلامية
+الأسرة المسلمة بين الثوابت وا…|53|0
+الدعوة إلى الله تعالى|56|0
+وسطية الإسلام|59|0
+## 07 · بنود إضافية
+الأحاديث||0
+من القائل||0
+الفاينل||0
+@@chem|الكيمياء|🔬|الله معك.
+## 01 · الوحدة الأولى: الإلكترونات في الذرة
+الأفلاك الجزيئية|1|1
+الأفلاك المهجنة|12|1
+## 02 · الوحدة الثانية: المحاليل
+الماء كمذيب قوي|22|0
+المحاليل المائية|24|0
+العوامل المؤثرة على الذوبانية …|35|0
+تركيب المحاليل|41|0
+الحسابات المتعلقة بالخواص ا…|50|0
+## 03 · الوحدة الثالثة: الكيمياء الحرارية
+التغيرات الحرارية|62|0
+## 04 · بنود إضافية
+الفاينل||0
+بنك الأسئلة||0
+@@arabic|اللغة العربية|🗣️|الفصل الدراسي: 2026–2027|تابع دروس اللغة العربية وبنود الفاينل من سجل المادة.
+## 01 · الدرس الأول: حديث النفر الثلاثة
+حديث النفر الثلاثة|1|1
+الثروة اللغوية|7|1
+التذوق الفني|8|1
+فنون البلاغة|9|1
+أولاً: الخبر والإنشاء|9|1
+ثانياً: الصورة التركيبية لجملة ا…|12|1
+ظرفا الزمان والمكان (المفعول…|17|1
+## 02 · الدرس الثاني: كرم ومروءة
+كرم ومروءة (حاتم الطائي — ح…|24|1
+الثروة اللغوية|33|1
+التذوق الفني|35|1
+فنون البلاغة: أسلوب الأمر|37|1
+السلامة اللغوية، قواعد النحو و…|40|1
+## 03 · الدرس الثالث: قرآن الفجر
+قرآن الفجر|45|0
+الثروة اللغوية|52|0
+التذوق الفني|54|0
+فنون البلاغة: أسلوب النهي|56|0
+قواعد النحو والصرف: التمييز|59|0
+## 04 · الدرس الرابع: وقفة على السور
+وقفة على السور|64|0
+الثروة اللغوية|71|0
+التذوق الفني|73|0
+فنون البلاغة: الاستفهام|76|0
+السلامة اللغوية، قواعد النحو و…|80|0
+## 05 · الدرس الخامس: خديجة بنت خويلد رضي الله عنها
+خديجة بنت خويلد رضي الله عنها|90|0
+الثروة اللغوية|99|0
+التذوق الفني|101|0
+فنون البلاغة: أسلوب النداء|104|0
+فنون البلاغة: أسلوب التمني|107|0
+السلامة اللغوية، قواعد النحو و…|110|0
+اسما الفاعل والمفعول وعملهما|110|0
+## 06 · بنود إضافية
+التعبير||1
+التلخيص||1
+وحدة التدريبات الإضافية||0
+حل نماذج فاينل||0
+@@physics|الفيزياء|⚛️|ادرس وركز واستعن بالله.
+## 01 · حركة المقذوفات
+الكميات العددية والكميات المتجهة|1|0
+تحليل المتجهات|11|0
+حركة القذيفة|17|0
+## 02 · الحركة الدائرية
+وصف الحركة الدائرية|26|1
+القوة الجاذبية المركزية|37|1
+## 03 · مركز الثقل ومركز الكتلة
+مركز الثقل|44|0
+مركز الكتلة|48|0
+تحديد موضع مركز الكتلة (مر…|50|0
+## 04 · بنود إضافية
+الفاينل||0
+بنك الأسئلة||0
+@@geo|الجيولوجيا|🏔️|الله ييسر ما يصعب.|أدرج الفاينل وبنك الأسئلة ضمن المهام.
+## 01 · علم الأرض
+مقدمة لعلم الأرض (الجيولوجيا)|1|1
+## 02 · الأرض والكون
+نشأة المجموعة الشمسية|16|1
+## 03 · المعادن
+تعريف المعادن|20|1
+الخواص الفيزيائية للمعادن|25|1
+الخواص البصرية|26|1
+الخواص التماسكية|32|1
+الخواص الكيميائية للمعادن|40|1
+الشكل البلوري للمعادن|43|1
+الخواص الخارجية للبلورات|45|1
+التماثل البلوري|46|1
+## 04 · الصخور
+تكون الصخور النارية|58|1
+تركيب الصخور النارية|61|1
+أنسجة الصخور النارية|72|1
+أنواع النسيج في الصخور النارية|73|1
+منشأ الصخور الرسوبية|80|1
+أنواع الصخور الرسوبية|81|0
+التراكيب الأولية للصخور الرسو…|92|0
+بيئات الصخور الرسوبية|101|0
+التحول|107|0
+أنواع النسيج في الصخور المتحولة|112|0
+## 05 · التحرك الكتلي
+التحرك الكتلي|122|0
+العوامل المحفزة لعمليات التح…|123|0
+تصنيف عمليات التحرك الكتلي|124|0
+## 06 · بنود إضافية
+بنك أسئلة||0
+فايnl||0
+@@bio|الأحياء|🌿|خطة مذاكرة الأحياء|ركز على فهم المفاهيم والمصطلحات، وتابع إنجاز الفاينل في سجل المادة.
+## 01 · الوحدة الأولى: علم النباتات · الفصل الأول: التغذية
+مهمة 1||1
+مهمة 2||1
+## 02 · الوحدة الثانية: علم الوراثة · الفصل الأول: أساسيات
+الأنماط الوراثية|48|1
+مبادئ علم الوراثة|53|1
+دراسة توارث الصفات في الإنسان|64|0
+ارتباط الجينات (الارتباط والعبور)|68|0
+الوراثة والجنس|72|0
+## 03 · بنود إضافية
+الفاينل||0
+بنك الأسئلة||0
+@@english|اللغة الإنجليزية|🗨️|
+## Extra Items
+Summary Making|80|0
+Final||0
+Writing||1
+## Unit 1 · Festivals & Occasions
+Setbook|13|1
+Modals|15|1
+Intensifiers|16|1
+Phrasal Verbs with “Go”|17|1
+## Unit 2 · Family Celebrations
+Setbook|28|1
+Past Perfect Simple|29|1
+Inversion in the Past Perfect|30|1
+## Unit 3 · Meeting Places
+Setbook|40|1
+If Conditional|42|1
+## Unit 4 · Communicating
+Setbook|51|1
+Correlative Conjunctions|53|1
+Subordinate Conjunctions|54|1
+Articles|54|1
+Quantity Words|55|1
+Much/Many|55|1
+## Unit 5 · Writing
+Setbook|62|1
+Present Perfect Simple|63|1
+Present Perfect Continuous|64|1
+## Unit 6 · On the Phone
+Setbook|71|1
+Tag Question|72|1
+The Imperatives|73|1
+`.replace('فايnl','فايل');
+const S=D.trim().split('@@').filter(Boolean).map(b=>{const L=b.trim().split('\n'),h=L[0].split('|'),g=[];
+L.slice(1).forEach(l=>{if(l.startsWith('## '))g.push({t:l.slice(3),i:[]});else{const[n,p,d]=l.split('|'),x=g[g.length-1];x.i.push({n,p,d:d==='1',k:h[0]+':'+(g.length-1)+':'+x.i.length})}});
+return{id:h[0],name:h[1],ic:h[2],ct:h[3],cb:h[4],g}});
+const ORDER=['english','physics','geo','bio','arabic','islam','chem','math'];
+const EX=[['الأحد','2026/12/20','8:00–10:45','ساعتان وخمس وأربعون دقيقة','الرياضيات'],['الاثنين','2026/12/21','8:00–10:15','ساعتان وربع','التربية الإسلامية'],['الثلاثاء','2026/12/22'],['الأربعاء','2026/12/23','8:00–10:15','ساعتان وربع','الكيمياء'],['الخميس','2026/12/24','8:00–10:15','ساعتان وربع','اللغة العربية'],['الأحد','2026/12/27','8:00–10:15','ساعتان وربع','الفيزياء'],['الاثنين','2026/12/28','8:00–10:15','ساعتان وربع','جيولوجيا'],['الثلاثاء','2026/12/29'],['الأربعاء','2026/12/30','8:00–10:15','ساعتان وربع','الأحياء'],['الخميس','2026/12/31','8:00–11:15','ثلاث ساعات وربع','اللغة الإنجليزية']];
+let st={};try{st=JSON.parse(localStorage.getItem('study-tracker')||'{}')}catch(e){}
+const isD=t=>t.k in st?st[t.k]:t.d;
+const stat=s=>{const a=s.g.flatMap(x=>x.i),d=a.filter(isD).length;return{d,t:a.length,p:Math.round(d/a.length*100)}};
+const byId=id=>S.find(s=>s.id===id);
+function prog(ids){return`<h2>📈 إنجاز المواد</h2><div class="sc"><table><tr><th>المادة</th><th>نسبة الإنجاز</th><th>المهام المكتملة</th><th>إجمالي المهام</th></tr>${ids.map(id=>{const s=byId(id),v=stat(s);return`<tr><td><a href="#${id}">${s.ic} ${s.name}</a></td><td>${v.p}% <div class="bar"><i style="width:${v.p}%"></i></div></td><td>${v.d}</td><td>${v.t}</td></tr>`}).join('')}</table></div>`}
+function home(){return`<div class="cover"></div><div class="w"><div class="ic">📚</div><h1>الاختبارات النهائية</h1>
+<div class="call"><b>🎓 الاختبارات النهائية</b>الصف الحادي عشر الثانوي — القسم العلمي<br>العام الدراسي 2026/2027</div>
+${prog(ORDER)}
+<h2 style="color:#2383e2">جدول الامتحانات</h2><div class="sc"><table class="ex"><tr><th>اليوم والتاريخ</th><th>من–إلى</th><th>عدد الساعات</th><th>المجال الدراسي</th></tr>${EX.map(r=>r[2]?`<tr><td>${r[0]} ${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`:`<tr class="rest"><td>${r[0]} ${r[1]}</td><td>—</td><td>—</td><td>يوم راحة</td></tr>`).join('')}</table></div>
+<h2>📚 صفحات المواد</h2><div class="list">${S.map(s=>`<a href="#${s.id}">${s.ic} ${s.name}</a>`).join('')}<a href="#tracker">📊 متابعة الإنجاز التلقائية</a></div></div>`}
+function tracker(){return`<div class="w"><div class="crumb"><a href="#home">📚 الاختبارات النهائية</a> / 📊 متابعة الإنجاز التلقائية</div><div class="ic">📊</div><h1>متابعة الإنجاز التلقائية</h1><p>علّم خانة الإنجاز لكل موضوع في قاعدة المهام؛ وستُحسب نسبة الإنجاز لكل مادة تلقائيًا في جدول المواد.</p>${prog(ORDER)}</div>`}
+function subj(s){const v=stat(s);return`<div class="w"><div class="crumb"><a href="#home">📚 الاختبارات النهائية</a> / ${s.ic} ${s.name}</div><div class="ic">${s.ic}</div><h1>${s.name}</h1>
+${s.ct?`<div class="call">${s.cb?`<b>${s.ct}</b>${s.cb}`:s.ct}</div>`:''}
+<h2>📊 المتابعة التلقائية</h2><p class="note">علّم المهام المنجزة داخل سجل المادة؛ ستتحدث نسبة الإنجاز تلقائيًا.</p>
+<div class="sc"><table><tr><th>المادة</th><th>نسبة الإنجاز</th><th>المهام المكتملة</th><th>إجمالي المهام</th></tr><tr><td>${s.name}</td><td>${v.p}%<div class="bar"><i style="width:${v.p}%"></i></div></td><td>${v.d}</td><td>${v.t}</td></tr></table></div>
+<h2>📝 مهام المذاكرة</h2>${s.g.map(x=>`<details open><summary>${x.t}</summary><div class="sc"><table class="t"><tr><th>الموضوع</th><th>الصفحة</th><th class="c">تم</th></tr>${x.i.map(t=>`<tr class="${isD(t)?'d':''}"><td>${t.n}</td><td class="p">${t.p||''}</td><td class="c"><input type="checkbox" data-k="${t.k}" ${isD(t)?'checked':''}></td></tr>`).join('')}</table></div></details>`).join('')}</div>`}
+function render(){const h=location.hash.slice(1)||'home',s=byId(h),y=scrollY;
+document.getElementById('app').innerHTML=h==='tracker'?tracker():s?subj(s):home();scrollTo(0,y)}
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;st[k]=e.target.checked;try{localStorage.setItem('study-tracker',JSON.stringify(st))}catch(x){}render()});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});render();
+</script></body></html>
