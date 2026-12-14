@@ -349,7 +349,9 @@
           <button id="importExactBtn" type="button" class="btn btn-primary">استبدال كامل</button>
         </div>
       </div>
-      <div style="display:flex;gap:8px;border-top:1px solid var(--border);padding-top:12px;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:12px;">
+        <button id="uploadJsonBtn" type="button" class="btn" style="flex:1;">رفع JSON</button>
+        <input id="uploadJsonInput" type="file" accept="application/json,.json" style="display:none;" />
         <button id="exportJsonBtn" type="button" class="btn" style="flex:1;">تصدير JSON</button>
         <button id="resetAllBtn" type="button" class="btn" style="flex:1;color:var(--danger);">تصفير الإحصائيات</button>
       </div>
@@ -830,15 +832,27 @@
     document.getElementById('openSettingsBtn').addEventListener('click', () => { document.getElementById('settingsModal').style.display = 'flex'; });
     document.getElementById('closeSettingsBtn').addEventListener('click', () => { document.getElementById('settingsModal').style.display = 'none'; });
 
-    function runImport(exact) {
-      const box = document.getElementById('importBox');
+    function applyImportedText(rawText, exact) {
       const msg = document.getElementById('settingsMsg');
       try {
-        const parsed = JSON.parse(box.value.trim());
+        const parsed = JSON.parse(rawText.trim());
         if (parsed.completedMap) {
-          state.completedMap = Object.assign(emptyMap(), parsed.completedMap);
-          state.notes = parsed.notes || state.notes;
-          if (Array.isArray(parsed.customTasks)) state.customTasks = parsed.customTasks;
+          SUBJECTS.forEach((s) => {
+            const incoming = Array.isArray(parsed.completedMap[s.id]) ? parsed.completedMap[s.id] : [];
+            state.completedMap[s.id] = exact
+              ? incoming
+              : Array.from(new Set([...(state.completedMap[s.id] || []), ...incoming]));
+          });
+          if (parsed.notes && typeof parsed.notes === 'object') {
+            state.notes = Object.assign({}, state.notes, parsed.notes);
+          }
+          if (Array.isArray(parsed.customTasks)) {
+            state.customTasks = parsed.customTasks;
+          }
+          if (parsed.workspace) {
+            state.focusMinutes = Math.max(state.focusMinutes, Number(parsed.workspace.totalFocusMinutes || 0));
+            state.sessions = Math.max(state.sessions, Number(parsed.workspace.sessionsCompleted || 0));
+          }
         } else {
           const imported = applyLegacy(parsed, legacyDefaultsMap());
           if (exact) {
@@ -850,15 +864,42 @@
           }
         }
         persist();
+        if (cloudSync) {
+          SUBJECTS.forEach((s) => { void cloudSync.saveSubject(s.id); });
+        }
         render();
-        msg.textContent = 'تم الاستيراد والحفظ بنجاح.';
+        msg.textContent = 'تم استيراد والحفظ بنجاح.';
+        return true;
       } catch {
         msg.textContent = 'تعذر قراءة البيانات. تأكد من صحة JSON.';
+        return false;
+      }
+    }
+
+    function runImport(exact) {
+      const box = document.getElementById('importBox');
+      if (applyImportedText(box.value, exact)) {
+        box.value = '';
       }
     }
 
     document.getElementById('importMergeBtn').addEventListener('click', () => runImport(false));
     document.getElementById('importExactBtn').addEventListener('click', () => runImport(true));
+    document.getElementById('uploadJsonBtn').addEventListener('click', () => {
+      document.getElementById('uploadJsonInput').click();
+    });
+    document.getElementById('uploadJsonInput').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        applyImportedText(text, false);
+      } catch {
+        document.getElementById('settingsMsg').textContent = 'تعذر قراءة الملف المحدد.';
+      } finally {
+        e.target.value = '';
+      }
+    });
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
       const blob = new Blob([localStorage.getItem(V2_KEY) || JSON.stringify({ completedMap: state.completedMap })], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -927,7 +968,7 @@
     if (location.protocol.startsWith('http')) {
       (async () => {
         try {
-          const [{ initializeApp }, { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }, { getFirestore, doc, getDoc, setDoc, updateDoc, collection, query, where, limit, onSnapshot, serverTimestamp, deleteDoc }] = await Promise.all([
+          const [{ initializeApp }, { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }, { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, collection, query, where, limit, onSnapshot, serverTimestamp, deleteDoc }] = await Promise.all([
             import('https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js'),
             import('https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js'),
             import('https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js'),
@@ -986,6 +1027,59 @@
                   note: (state.notes[s.id] || '').slice(0, 2000), updatedAt: serverTimestamp(),
                 });
               }
+            } else {
+              const cloudWs = userSnap.data() || {};
+              const cloudFocus = Number(cloudWs.totalFocusMinutes || 0);
+              const cloudSessions = Number(cloudWs.sessionsCompleted || 0);
+              const bestFocus = Math.max(cloudFocus, state.focusMinutes);
+              const bestSessions = Math.max(cloudSessions, state.sessions);
+              if (bestFocus > cloudFocus || bestSessions > cloudSessions) {
+                await updateDoc(userRef, {
+                  totalFocusMinutes: bestFocus,
+                  sessionsCompleted: bestSessions,
+                  streakDays: Number(cloudWs.streakDays || 0),
+                  lastStudyDate: String(cloudWs.lastStudyDate || ''),
+                  updatedAt: serverTimestamp(),
+                });
+              }
+              state.focusMinutes = bestFocus;
+              state.sessions = bestSessions;
+
+              const existingSnap = await getDocs(query(collection(db, 'users', u.uid, 'subjectProgress'), where('ownerId', '==', u.uid), limit(20)));
+              const cloudBySubj = {};
+              existingSnap.docs.forEach((d) => {
+                const data = d.data();
+                cloudBySubj[d.id] = {
+                  keys: Array.isArray(data.completedKeys) ? data.completedKeys : [],
+                  note: typeof data.note === 'string' ? data.note : '',
+                };
+              });
+              for (const s of SUBJECTS) {
+                const localKeys = state.completedMap[s.id] || [];
+                const localNote = (state.notes[s.id] || '').slice(0, 2000);
+                const cDoc = cloudBySubj[s.id];
+                if (!cDoc) {
+                  await setDoc(doc(db, 'users', u.uid, 'subjectProgress', s.id), {
+                    ownerId: u.uid, subjectId: s.id, completedKeys: localKeys,
+                    note: localNote, updatedAt: serverTimestamp(),
+                  });
+                } else {
+                  const mergedKeys = Array.from(new Set([...cDoc.keys, ...localKeys])).slice(0, 150);
+                  const grew = mergedKeys.length > cDoc.keys.length;
+                  const fillNote = !cDoc.note.trim() && Boolean(localNote.trim());
+                  if (grew && fillNote) {
+                    await updateDoc(doc(db, 'users', u.uid, 'subjectProgress', s.id), { completedKeys: mergedKeys, note: localNote, updatedAt: serverTimestamp() });
+                  } else if (grew) {
+                    await updateDoc(doc(db, 'users', u.uid, 'subjectProgress', s.id), { completedKeys: mergedKeys, updatedAt: serverTimestamp() });
+                  } else if (fillNote) {
+                    await updateDoc(doc(db, 'users', u.uid, 'subjectProgress', s.id), { note: localNote, updatedAt: serverTimestamp() });
+                  }
+                  state.completedMap[s.id] = mergedKeys;
+                  if (cDoc.note || localNote) state.notes[s.id] = cDoc.note || localNote;
+                }
+              }
+              persist();
+              render();
             }
 
             cloudSync = {
@@ -1016,6 +1110,7 @@
                 state.completedMap[d.id] = Array.isArray(data.completedKeys) ? data.completedKeys : [];
                 state.notes[d.id] = data.note || '';
               });
+              persist();
               render();
             }));
           });
