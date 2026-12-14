@@ -215,18 +215,47 @@
       display: flex; flex-direction: column; gap: 14px;
     }
     .mobile-menu-btn { display: none; }
+    .mobile-nav { display: none; }
+    .side-back { display: none; }
+    .mob-cards { display: none; }
     @media (max-width: 960px) {
       aside { display: none; }
       aside.open {
-        display: flex; position: fixed; top: 56px; right: 0; bottom: 0; z-index: 40;
-        box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+        display: flex; position: fixed; top: 56px; right: 0; bottom: 0; z-index: 45;
+        overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+        padding-bottom: 84px; box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+      }
+      .side-back.open {
+        display: block; position: fixed; top: 56px; inset-inline: 0; bottom: 0;
+        background: rgba(2,6,23,0.55); z-index: 40;
       }
       .mobile-menu-btn { display: inline-flex; }
       .nav { display: none; }
-      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      main { padding: 16px; }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .card { padding: 14px; }
+      main { padding: 14px 14px 84px; gap: 16px; }
+      .toolbar-group { width: 100%; justify-content: space-between; }
+      #searchInput { flex: 1; min-width: 0 !important; width: 100%; }
+      .mobile-nav {
+        position: fixed; bottom: 0; left: 0; right: 0; z-index: 35; height: 58px;
+        background: var(--surface); border-top: 1px solid var(--border);
+        display: grid; grid-template-columns: repeat(4, 1fr);
+      }
+      .mobile-nav button {
+        border: 0; background: transparent; color: var(--muted); font-size: 12px;
+        font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      }
+      .mobile-nav button.active { color: var(--accent-fg); font-weight: 700; }
     }
-    @media (max-width: 540px) {
+    @media (max-width: 640px) {
+      .desk-table { display: none; }
+      .mob-cards { display: grid; grid-template-columns: 1fr; gap: 10px; }
+      .mob-card {
+        width: 100%; text-align: right; background: var(--surface); border: 1px solid var(--border);
+        border-radius: 12px; padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 8px;
+      }
+    }
+    @media (max-width: 340px) {
       .kpis { grid-template-columns: 1fr; }
     }
   </style>
@@ -262,6 +291,7 @@
   </header>
 
   <div class="shell">
+    <div id="sideBack" class="side-back"></div>
     <aside id="sidebar"></aside>
     <main>
       <div class="toolbar">
@@ -297,6 +327,13 @@
       </footer>
     </main>
   </div>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="التنقل السريع">
+    <button type="button" data-route="home">نظرة عامة</button>
+    <button type="button" data-route="schedule">الجدول</button>
+    <button type="button" id="mobileSubjectsBtn">المواد</button>
+    <button type="button" data-route="focus">التركيز</button>
+  </nav>
 
   <div id="settingsModal" class="modal-back" style="display:none;">
     <div class="modal" role="dialog" aria-modal="true" aria-label="الإعدادات">
@@ -421,7 +458,15 @@
     let route = (location.hash || '#home').slice(1) || 'home';
     let search = '';
     let filter = 'all';
+    const UNITS_KEY = 'study-tracker-open-units';
     let openUnits = {};
+    try {
+      const savedUnits = localStorage.getItem(UNITS_KEY);
+      if (savedUnits) {
+        const pUnits = JSON.parse(savedUnits);
+        if (pUnits && typeof pUnits === 'object' && !Array.isArray(pUnits)) openUnits = pUnits;
+      }
+    } catch {}
     let focusLeft = 25 * 60;
     let focusRunning = false;
     let focusInterval = null;
@@ -512,10 +557,12 @@
     function render() {
       applyTheme();
       renderSidebar();
-      document.querySelectorAll('#topNav button').forEach((b) => {
+      document.querySelectorAll('#topNav button, #mobileNav button[data-route]').forEach((b) => {
         const r = b.dataset.route;
         b.classList.toggle('active', r === route || (r === 'math' && Boolean(byId(route))));
       });
+      const mSubBtn = document.getElementById('mobileSubjectsBtn');
+      if (mSubBtn) mSubBtn.classList.toggle('active', Boolean(byId(route)));
       document.querySelectorAll('#filterSeg button').forEach((b) => b.classList.toggle('active', b.dataset.filter === filter));
 
       const view = document.getElementById('view');
@@ -633,7 +680,16 @@
           '<div class="card"><div class="kpi-label">وقت التركيز</div><div class="kpi-val mono">' + state.focusMinutes + ' د</div></div>' +
         '</div>' +
         '<h2 style="margin:4px 0 0;font-size:18px;">إنجاز المواد الدراسية</h2>' +
-        '<div class="table-wrap"><table><thead><tr><th>المادة</th><th>الإنجاز</th><th>المكتمل</th><th>الإجمالي</th></tr></thead><tbody>' +
+        '<div class="mob-cards">' +
+        ORDER.map((id) => {
+          const s = byId(id); const st = subjectStat(id);
+          return '<button type="button" class="mob-card" data-nav="' + id + '">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong>' + s.icon + ' ' + esc(s.name) + '</strong><span class="mono" style="font-size:12px;">' + st.pct + '% (' + st.done + '/' + st.total + ')</span></div>' +
+            '<div class="bar-bg" style="margin:0;"><div class="bar-fill ' + (st.pct === 100 ? 'ok' : '') + '" style="width:' + st.pct + '%"></div></div>' +
+          '</button>';
+        }).join('') +
+        '</div>' +
+        '<div class="table-wrap desk-table"><table><thead><tr><th>المادة</th><th>الإنجاز</th><th>المكتمل</th><th>الإجمالي</th></tr></thead><tbody>' +
         ORDER.map((id) => {
           const s = byId(id); const st = subjectStat(id);
           return '<tr class="clickable" data-nav="' + id + '"><td><strong>' + s.icon + ' ' + esc(s.name) + '</strong></td><td><div style="display:flex;align-items:center;gap:10px;"><span class="mono" style="width:36px;">' + st.pct + '%</span><div class="bar-bg" style="flex:1;max-width:120px;margin:0;"><div class="bar-fill ' + (st.pct === 100 ? 'ok' : '') + '" style="width:' + st.pct + '%"></div></div></div></td><td class="mono">' + st.done + '</td><td class="mono">' + st.total + '</td></tr>';
@@ -643,10 +699,17 @@
         renderScheduleHtml();
     }
 
+    function setDrawer(open) {
+      document.getElementById('sidebar').classList.toggle('open', open);
+      const back = document.getElementById('sideBack');
+      if (back) back.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
     function navigate(next) {
       route = next;
       location.hash = '#' + next;
-      document.getElementById('sidebar').classList.remove('open');
+      setDrawer(false);
       render();
       scrollTo(0, 0);
     }
@@ -661,6 +724,7 @@
       if (unitBtn) {
         const k = unitBtn.dataset.unit;
         openUnits[k] = openUnits[k] === false;
+        try { localStorage.setItem(UNITS_KEY, JSON.stringify(openUnits)); } catch {}
         render();
         return;
       }
@@ -760,7 +824,9 @@
 
     document.getElementById('searchInput').addEventListener('input', (e) => { search = e.target.value; render(); });
     document.getElementById('brandBtn').addEventListener('click', () => navigate('home'));
-    document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+    document.getElementById('menuBtn').addEventListener('click', () => setDrawer(!document.getElementById('sidebar').classList.contains('open')));
+    document.getElementById('sideBack').addEventListener('click', () => setDrawer(false));
+    document.getElementById('mobileSubjectsBtn').addEventListener('click', () => setDrawer(true));
     document.getElementById('openSettingsBtn').addEventListener('click', () => { document.getElementById('settingsModal').style.display = 'flex'; });
     document.getElementById('closeSettingsBtn').addEventListener('click', () => { document.getElementById('settingsModal').style.display = 'none'; });
 
