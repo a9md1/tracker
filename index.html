@@ -1,273 +1,963 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<title>الاختبارات النهائية</title>
-<meta name="claude:search" content="Arabic RTL study tracker for final exams, grade 11 science track 2026/2027. Per-subject task tables with checkboxes, automatic progress percentages and an exam schedule. Looks like a Notion workspace in dark mode.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>
-:root{--bg:#fff;--fg:#37352f;--mu:#8a8a85;--bd:#e3e2de;--hv:#f1f1ef;--cal:#e8eef7;--rest:#f6efd9;--ac:#2383e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#191919;--fg:#ebebeb;--mu:#9b9b9b;--bd:#373737;--hv:#252525;--cal:#243247;--rest:#4a3f22}}
-:root[data-theme="dark"]{--bg:#191919;--fg:#ebebeb;--mu:#9b9b9b;--bd:#373737;--hv:#252525;--cal:#243247;--rest:#4a3f22}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif}
-a{color:inherit;text-decoration:none}
-.cover{height:110px;background:linear-gradient(#cfd0d2 0 30%,#2f5bd8 30% 62%,#d33 62%)}
-.w{max-width:760px;margin:0 auto;padding:0 18px 80px}
-.ic{font-size:56px;line-height:1;margin:-28px 0 14px}
-h1{font-size:34px;margin:8px 0 18px}h2{font-size:19px;margin:30px 0 8px}
-.crumb{font-size:13px;color:var(--mu);padding:14px 0 4px}.crumb a:hover{text-decoration:underline}
-.call{background:var(--cal);border-radius:6px;padding:14px 18px;margin:12px 0}
-.call b{display:block;margin-bottom:6px}
-.sc{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th{font-weight:400;color:var(--mu);text-align:right;padding:6px 8px;border-bottom:1px solid var(--bd);white-space:nowrap}
-td{padding:7px 8px;border-bottom:1px solid var(--bd)}
-tr.rest td{background:var(--rest);font-weight:600}
-.ex td:last-child{font-weight:700}
-details{margin:18px 0}summary{cursor:pointer;font-weight:700;list-style:none;padding:4px 0}
-summary::before{content:"▾ "}details:not([open]) summary::before{content:"◂ "}
-.t td.c,.t th.c{width:56px;text-align:center}.t td.p{width:70px;color:var(--mu)}
-.t tr.d td:first-child{color:var(--mu)}
-input[type=checkbox]{width:16px;height:16px;accent-color:var(--ac);cursor:pointer}
-.list a{display:block;padding:5px 6px;border-radius:4px}.list a:hover{background:var(--hv)}
-.bar{height:6px;border-radius:3px;background:var(--bd);min-width:60px}.bar i{display:block;height:100%;border-radius:3px;background:var(--ac)}
-.note{color:var(--mu);font-size:13px}
-</style></head><body><div id="app"></div>
-<script>
-const D=`
-@@math|الرياضيات|🧮|
-## الوحدة 1 · الأعداد الحقيقية
-الجذور والتعبيرات الجذرية|1|1
-الأسس النسبية|9|1
-حل المعادلات|14|1
-## الوحدة 2 · الدوال الحقيقية
-مجال الدالة|21|0
-الدوال التربيعية ونمذجتها|26|0
-الدوال التربيعية والقطوع المكافئة|28|0
-المعكوسات ودوال الجذر التربيعي|34|0
-حل المتباينات|38|0
-## الوحدة 3 · كثيرات الحدود
-دوال القوى ومعكوساتها|47|0
-الدوال الحدودية|51|0
-العوامل الخطية لكثيرات الحدود|53|0
-قسمة كثيرات الحدود|56|0
-حل معادلات كثيرات الحدود|62|0
-## الوحدة 4 · الدوال الأسية واللوغاريتمية
-استكشاف النماذج الأسية|71|0
-الدوال الأسية وتمثيلها بيانيا|74|0
-الدوال اللوغاريتمية وتمثيلها بيانيا|79|0
-خواص اللوغاريتمات|84|0
-المعادلات الأسية واللوغاريتمية|87|0
-اللوغاريتم الطبيعي|94|0
-## الوحدة 5 · المتجهات
-المتجه في المستوى|98|1
-جمع المتجهات وطرحها|103|1
-الضرب الداخلي|107|1
-## الوحدة 6 · الإحصاء
-المجتمع الإحصائي والمعاينة|114|1
-العينات|117|1
-القاعدة التجريبية|121|1
-القيمة المعيارية|124|1
-@@islam|التربية الإسلامية|🕌|
-## 01 · العقيدة
-التمائم والطيرة|1|1
-الكهانة والعرافة والتبرك|4|1
-السحر|9|1
-الظن بالله تعالى وأنواعه|12|1
-## 02 · الحديث الشريف وعلومه
-الصحيحان ومكانتهما|14|1
-أصحاب السنن الأربعة (أبو داود…)|17|1
-من كبائر الذنوب|20|1
-## 03 · السيرة والتراجم
-محمد صلى الله عليه وسلم ال…|24|0
-شخصية الرسول صلى الله عليه…|28|0
-الرسول صلى الله عليه وسلم ا…|31|0
-## 04 · الفقه
-أحكام الزواج في الإسلام|34|0
-موانع الزواج|37|0
-أسس اختيار الزوج والزوجة وح…|39|0
-## 05 · التهذيب
-القيم التربوية في الإسلام|44|0
-الأخوة الإسلامية والحب في الله…|47|0
-حسن اختيار الصديق الصالح|50|0
-## 06 · الثقافة الإسلامية
-الأسرة المسلمة بين الثوابت وا…|53|0
-الدعوة إلى الله تعالى|56|0
-وسطية الإسلام|59|0
-## 07 · بنود إضافية
-الأحاديث||0
-من القائل||0
-الفاينل||0
-@@chem|الكيمياء|🔬|الله معك.
-## 01 · الوحدة الأولى: الإلكترونات في الذرة
-الأفلاك الجزيئية|1|1
-الأفلاك المهجنة|12|1
-## 02 · الوحدة الثانية: المحاليل
-الماء كمذيب قوي|22|0
-المحاليل المائية|24|0
-العوامل المؤثرة على الذوبانية …|35|0
-تركيب المحاليل|41|0
-الحسابات المتعلقة بالخواص ا…|50|0
-## 03 · الوحدة الثالثة: الكيمياء الحرارية
-التغيرات الحرارية|62|0
-## 04 · بنود إضافية
-الفاينل||0
-بنك الأسئلة||0
-@@arabic|اللغة العربية|🗣️|الفصل الدراسي: 2026–2027|تابع دروس اللغة العربية وبنود الفاينل من سجل المادة.
-## 01 · الدرس الأول: حديث النفر الثلاثة
-حديث النفر الثلاثة|1|1
-الثروة اللغوية|7|1
-التذوق الفني|8|1
-فنون البلاغة|9|1
-أولاً: الخبر والإنشاء|9|1
-ثانياً: الصورة التركيبية لجملة ا…|12|1
-ظرفا الزمان والمكان (المفعول…|17|1
-## 02 · الدرس الثاني: كرم ومروءة
-كرم ومروءة (حاتم الطائي — ح…|24|1
-الثروة اللغوية|33|1
-التذوق الفني|35|1
-فنون البلاغة: أسلوب الأمر|37|1
-السلامة اللغوية، قواعد النحو و…|40|1
-## 03 · الدرس الثالث: قرآن الفجر
-قرآن الفجر|45|0
-الثروة اللغوية|52|0
-التذوق الفني|54|0
-فنون البلاغة: أسلوب النهي|56|0
-قواعد النحو والصرف: التمييز|59|0
-## 04 · الدرس الرابع: وقفة على السور
-وقفة على السور|64|0
-الثروة اللغوية|71|0
-التذوق الفني|73|0
-فنون البلاغة: الاستفهام|76|0
-السلامة اللغوية، قواعد النحو و…|80|0
-## 05 · الدرس الخامس: خديجة بنت خويلد رضي الله عنها
-خديجة بنت خويلد رضي الله عنها|90|0
-الثروة اللغوية|99|0
-التذوق الفني|101|0
-فنون البلاغة: أسلوب النداء|104|0
-فنون البلاغة: أسلوب التمني|107|0
-السلامة اللغوية، قواعد النحو و…|110|0
-اسما الفاعل والمفعول وعملهما|110|0
-## 06 · بنود إضافية
-التعبير||1
-التلخيص||1
-وحدة التدريبات الإضافية||0
-حل نماذج فاينل||0
-@@physics|الفيزياء|⚛️|ادرس وركز واستعن بالله.
-## 01 · حركة المقذوفات
-الكميات العددية والكميات المتجهة|1|0
-تحليل المتجهات|11|0
-حركة القذيفة|17|0
-## 02 · الحركة الدائرية
-وصف الحركة الدائرية|26|1
-القوة الجاذبية المركزية|37|1
-## 03 · مركز الثقل ومركز الكتلة
-مركز الثقل|44|0
-مركز الكتلة|48|0
-تحديد موضع مركز الكتلة (مر…|50|0
-## 04 · بنود إضافية
-الفاينل||0
-بنك الأسئلة||0
-@@geo|الجيولوجيا|🏔️|الله ييسر ما يصعب.|أدرج الفاينل وبنك الأسئلة ضمن المهام.
-## 01 · علم الأرض
-مقدمة لعلم الأرض (الجيولوجيا)|1|1
-## 02 · الأرض والكون
-نشأة المجموعة الشمسية|16|1
-## 03 · المعادن
-تعريف المعادن|20|1
-الخواص الفيزيائية للمعادن|25|1
-الخواص البصرية|26|1
-الخواص التماسكية|32|1
-الخواص الكيميائية للمعادن|40|1
-الشكل البلوري للمعادن|43|1
-الخواص الخارجية للبلورات|45|1
-التماثل البلوري|46|1
-## 04 · الصخور
-تكون الصخور النارية|58|1
-تركيب الصخور النارية|61|1
-أنسجة الصخور النارية|72|1
-أنواع النسيج في الصخور النارية|73|1
-منشأ الصخور الرسوبية|80|1
-أنواع الصخور الرسوبية|81|0
-التراكيب الأولية للصخور الرسو…|92|0
-بيئات الصخور الرسوبية|101|0
-التحول|107|0
-أنواع النسيج في الصخور المتحولة|112|0
-## 05 · التحرك الكتلي
-التحرك الكتلي|122|0
-العوامل المحفزة لعمليات التح…|123|0
-تصنيف عمليات التحرك الكتلي|124|0
-## 06 · بنود إضافية
-بنك أسئلة||0
-فايnl||0
-@@bio|الأحياء|🌿|خطة مذاكرة الأحياء|ركز على فهم المفاهيم والمصطلحات، وتابع إنجاز الفاينل في سجل المادة.
-## 01 · الوحدة الأولى: علم النباتات · الفصل الأول: التغذية
-مهمة 1||1
-مهمة 2||1
-## 02 · الوحدة الثانية: علم الوراثة · الفصل الأول: أساسيات
-الأنماط الوراثية|48|1
-مبادئ علم الوراثة|53|1
-دراسة توارث الصفات في الإنسان|64|0
-ارتباط الجينات (الارتباط والعبور)|68|0
-الوراثة والجنس|72|0
-## 03 · بنود إضافية
-الفاينل||0
-بنك الأسئلة||0
-@@english|اللغة الإنجليزية|🗨️|
-## Extra Items
-Summary Making|80|0
-Final||0
-Writing||1
-## Unit 1 · Festivals & Occasions
-Setbook|13|1
-Modals|15|1
-Intensifiers|16|1
-Phrasal Verbs with “Go”|17|1
-## Unit 2 · Family Celebrations
-Setbook|28|1
-Past Perfect Simple|29|1
-Inversion in the Past Perfect|30|1
-## Unit 3 · Meeting Places
-Setbook|40|1
-If Conditional|42|1
-## Unit 4 · Communicating
-Setbook|51|1
-Correlative Conjunctions|53|1
-Subordinate Conjunctions|54|1
-Articles|54|1
-Quantity Words|55|1
-Much/Many|55|1
-## Unit 5 · Writing
-Setbook|62|1
-Present Perfect Simple|63|1
-Present Perfect Continuous|64|1
-## Unit 6 · On the Phone
-Setbook|71|1
-Tag Question|72|1
-The Imperatives|73|1
-`.replace('فايnl','فايل');
-const S=D.trim().split('@@').filter(Boolean).map(b=>{const L=b.trim().split('\n'),h=L[0].split('|'),g=[];
-L.slice(1).forEach(l=>{if(l.startsWith('## '))g.push({t:l.slice(3),i:[]});else{const[n,p,d]=l.split('|'),x=g[g.length-1];x.i.push({n,p,d:d==='1',k:h[0]+':'+(g.length-1)+':'+x.i.length})}});
-return{id:h[0],name:h[1],ic:h[2],ct:h[3],cb:h[4],g}});
-const ORDER=['english','physics','geo','bio','arabic','islam','chem','math'];
-const EX=[['الأحد','2026/12/20','8:00–10:45','ساعتان وخمس وأربعون دقيقة','الرياضيات'],['الاثنين','2026/12/21','8:00–10:15','ساعتان وربع','التربية الإسلامية'],['الثلاثاء','2026/12/22'],['الأربعاء','2026/12/23','8:00–10:15','ساعتان وربع','الكيمياء'],['الخميس','2026/12/24','8:00–10:15','ساعتان وربع','اللغة العربية'],['الأحد','2026/12/27','8:00–10:15','ساعتان وربع','الفيزياء'],['الاثنين','2026/12/28','8:00–10:15','ساعتان وربع','جيولوجيا'],['الثلاثاء','2026/12/29'],['الأربعاء','2026/12/30','8:00–10:15','ساعتان وربع','الأحياء'],['الخميس','2026/12/31','8:00–11:15','ثلاث ساعات وربع','اللغة الإنجليزية']];
-let st={};try{st=JSON.parse(localStorage.getItem('study-tracker')||'{}')}catch(e){}
-const isD=t=>t.k in st?st[t.k]:t.d;
-const stat=s=>{const a=s.g.flatMap(x=>x.i),d=a.filter(isD).length;return{d,t:a.length,p:Math.round(d/a.length*100)}};
-const byId=id=>S.find(s=>s.id===id);
-function prog(ids){return`<h2>📈 إنجاز المواد</h2><div class="sc"><table><tr><th>المادة</th><th>نسبة الإنجاز</th><th>المهام المكتملة</th><th>إجمالي المهام</th></tr>${ids.map(id=>{const s=byId(id),v=stat(s);return`<tr><td><a href="#${id}">${s.ic} ${s.name}</a></td><td>${v.p}% <div class="bar"><i style="width:${v.p}%"></i></div></td><td>${v.d}</td><td>${v.t}</td></tr>`}).join('')}</table></div>`}
-function home(){return`<div class="cover"></div><div class="w"><div class="ic">📚</div><h1>الاختبارات النهائية</h1>
-<div class="call"><b>🎓 الاختبارات النهائية</b>الصف الحادي عشر الثانوي — القسم العلمي<br>العام الدراسي 2026/2027</div>
-${prog(ORDER)}
-<h2 style="color:#2383e2">جدول الامتحانات</h2><div class="sc"><table class="ex"><tr><th>اليوم والتاريخ</th><th>من–إلى</th><th>عدد الساعات</th><th>المجال الدراسي</th></tr>${EX.map(r=>r[2]?`<tr><td>${r[0]} ${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`:`<tr class="rest"><td>${r[0]} ${r[1]}</td><td>—</td><td>—</td><td>يوم راحة</td></tr>`).join('')}</table></div>
-<h2>📚 صفحات المواد</h2><div class="list">${S.map(s=>`<a href="#${s.id}">${s.ic} ${s.name}</a>`).join('')}<a href="#tracker">📊 متابعة الإنجاز التلقائية</a></div></div>`}
-function tracker(){return`<div class="w"><div class="crumb"><a href="#home">📚 الاختبارات النهائية</a> / 📊 متابعة الإنجاز التلقائية</div><div class="ic">📊</div><h1>متابعة الإنجاز التلقائية</h1><p>علّم خانة الإنجاز لكل موضوع في قاعدة المهام؛ وستُحسب نسبة الإنجاز لكل مادة تلقائيًا في جدول المواد.</p>${prog(ORDER)}</div>`}
-function subj(s){const v=stat(s);return`<div class="w"><div class="crumb"><a href="#home">📚 الاختبارات النهائية</a> / ${s.ic} ${s.name}</div><div class="ic">${s.ic}</div><h1>${s.name}</h1>
-${s.ct?`<div class="call">${s.cb?`<b>${s.ct}</b>${s.cb}`:s.ct}</div>`:''}
-<h2>📊 المتابعة التلقائية</h2><p class="note">علّم المهام المنجزة داخل سجل المادة؛ ستتحدث نسبة الإنجاز تلقائيًا.</p>
-<div class="sc"><table><tr><th>المادة</th><th>نسبة الإنجاز</th><th>المهام المكتملة</th><th>إجمالي المهام</th></tr><tr><td>${s.name}</td><td>${v.p}%<div class="bar"><i style="width:${v.p}%"></i></div></td><td>${v.d}</td><td>${v.t}</td></tr></table></div>
-<h2>📝 مهام المذاكرة</h2>${s.g.map(x=>`<details open><summary>${x.t}</summary><div class="sc"><table class="t"><tr><th>الموضوع</th><th>الصفحة</th><th class="c">تم</th></tr>${x.i.map(t=>`<tr class="${isD(t)?'d':''}"><td>${t.n}</td><td class="p">${t.p||''}</td><td class="c"><input type="checkbox" data-k="${t.k}" ${isD(t)?'checked':''}></td></tr>`).join('')}</table></div></details>`).join('')}</div>`}
-function render(){const h=location.hash.slice(1)||'home',s=byId(h),y=scrollY;
-document.getElementById('app').innerHTML=h==='tracker'?tracker():s?subj(s):home();scrollTo(0,y)}
-document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;st[k]=e.target.checked;try{localStorage.setItem('study-tracker',JSON.stringify(st))}catch(x){}render()});
-addEventListener('hashchange',()=>{render();scrollTo(0,0)});render();
-</script></body></html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>الاختبارات النهائية — متتبع المذاكرة</title>
+  <meta name="description" content="متتبع مذاكرة تفاعلي لاختبارات الصف الحادي عشر علمي — Made by A9md1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --fg: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-fg: #1d4ed8;
+      --ok: #16a34a;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --danger: #dc2626;
+    }
+    html.dark {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1e293b;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --accent: #3b82f6;
+      --accent-soft: rgba(37, 99, 235, 0.14);
+      --accent-fg: #93c5fd;
+      --ok: #22c55e;
+      --warn: #fbbf24;
+      --warn-bg: rgba(120, 53, 15, 0.25);
+      --danger: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 14px/1.6 "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Intro */
+    @keyframes introFadeUp {
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes introBarSweep {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .intro {
+      position: fixed; inset: 0; z-index: 60;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: var(--bg); padding: 24px; text-align: center;
+      will-change: transform, opacity;
+      transition: opacity 300ms cubic-bezier(0.16,1,0.3,1), transform 300ms cubic-bezier(0.16,1,0.3,1);
+    }
+    .intro.closing { opacity: 0; transform: scale(1.02); pointer-events: none; }
+    .intro.hidden { display: none; }
+    .intro-mark {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: var(--accent-soft); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent); margin-bottom: 18px;
+      animation: introFadeUp 420ms cubic-bezier(0.16,1,0.3,1) both;
+    }
+    .intro-brand {
+      direction: ltr; font-size: clamp(2.1rem, 6vw, 3.75rem); font-weight: 700;
+      letter-spacing: -0.02em; line-height: 1.15;
+      animation: introFadeUp 450ms cubic-bezier(0.16,1,0.3,1) 90ms both;
+    }
+    .intro-brand span { color: var(--accent); }
+    .intro-sub {
+      margin-top: 8px; font-size: 16px; font-weight: 600; color: var(--muted);
+      animation: introFadeUp 450ms cubic-bezier(0.16,1,0.3,1) 140ms both;
+    }
+    .intro-track {
+      width: 100%; max-width: 280px; height: 4px; border-radius: 999px;
+      background: var(--border); overflow: hidden; margin-top: 22px;
+      animation: introFadeUp 450ms cubic-bezier(0.16,1,0.3,1) 180ms both;
+    }
+    .intro-bar {
+      width: 100%; height: 100%; background: var(--accent);
+      transform-origin: center; will-change: transform;
+      animation: introBarSweep 1150ms cubic-bezier(0.16,1,0.3,1) 150ms both;
+    }
+    .intro-skip {
+      margin-top: 32px; background: transparent; border: 0;
+      color: var(--muted); font-size: 12px; cursor: pointer; padding: 6px 12px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .intro, .intro-mark, .intro-brand, .intro-sub, .intro-track, .intro-bar {
+        animation: none !important; transition: none !important;
+      }
+    }
+
+    /* Layout */
+    header {
+      position: sticky; top: 0; z-index: 30; height: 56px;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      padding: 0 20px;
+    }
+    .brand { font-size: 17px; font-weight: 700; white-space: nowrap; cursor: pointer; background: none; border: 0; padding: 0; }
+    .nav { display: flex; align-items: center; gap: 20px; }
+    .nav button {
+      background: none; border: 0; cursor: pointer; padding: 6px 0;
+      font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+    .nav button.active { color: var(--fg); border-bottom-color: var(--accent); font-weight: 600; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); font-size: 12px; font-weight: 600; cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { opacity: 0.92; background: var(--accent); }
+
+    .shell { display: flex; max-width: 1400px; margin: 0 auto; min-height: calc(100vh - 56px); }
+    aside {
+      width: 256px; flex-shrink: 0; border-left: 1px solid var(--border);
+      background: var(--surface); padding: 18px 12px; display: flex; flex-direction: column; gap: 18px;
+    }
+    .side-label { font-size: 11px; font-weight: 600; color: var(--muted); padding: 0 10px; }
+    .side-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 8px; border: 0; background: transparent;
+      cursor: pointer; font-size: 13px; text-align: right;
+    }
+    .side-btn:hover { background: var(--surface-2); }
+    .side-btn.active { background: var(--accent-soft); color: var(--accent-fg); font-weight: 600; }
+    main { flex: 1; min-width: 0; padding: 24px 28px; display: flex; flex-direction: column; gap: 22px; }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .input {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 7px 12px; font-size: 13px; outline: none;
+    }
+    .input:focus { border-color: var(--accent); }
+    .seg { display: inline-flex; gap: 2px; padding: 3px; background: var(--surface-2); border-radius: 8px; }
+    .seg button {
+      border: 0; background: transparent; padding: 5px 10px; border-radius: 6px;
+      font-size: 12px; font-weight: 500; color: var(--muted); cursor: pointer; white-space: nowrap;
+    }
+    .seg button.active { background: var(--surface); color: var(--fg); font-weight: 600; }
+
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .kpi-val { font-size: 24px; font-weight: 700; }
+    .bar-bg { height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 200ms ease; }
+    .bar-fill.ok { background: var(--ok); }
+
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      text-align: right; font-size: 12px; font-weight: 600; color: var(--muted);
+      padding: 11px 14px; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    td { padding: 11px 14px; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: 0; }
+    tr.clickable { cursor: pointer; }
+    tr.clickable:hover td { background: var(--surface-2); }
+    tr.rest td { background: var(--warn-bg); color: var(--warn); font-weight: 600; }
+    .done-text { text-decoration: line-through; color: var(--muted); }
+    .callout {
+      background: var(--accent-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 16px; font-size: 13.5px;
+    }
+    .unit-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; background: var(--surface-2); border-bottom: 1px solid var(--border);
+      font-weight: 600;
+    }
+    .unit-toggle {
+      display: flex; align-items: center; gap: 8px; background: none; border: 0;
+      cursor: pointer; font-weight: 600; text-align: right; flex: 1;
+    }
+    input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+    textarea.notes { width: 100%; min-height: 100px; resize: vertical; }
+    footer {
+      margin-top: auto; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      font-size: 12px; color: var(--muted);
+    }
+    .modal-back {
+      position: fixed; inset: 0; z-index: 55; background: rgba(2,6,23,0.6);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal {
+      width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .mobile-menu-btn { display: none; }
+    @media (max-width: 960px) {
+      aside { display: none; }
+      aside.open {
+        display: flex; position: fixed; top: 56px; right: 0; bottom: 0; z-index: 40;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+      }
+      .mobile-menu-btn { display: inline-flex; }
+      .nav { display: none; }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      main { padding: 16px; }
+    }
+    @media (max-width: 540px) {
+      .kpis { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="intro" class="intro" role="dialog" aria-label="مقدمة التطبيق">
+    <div class="intro-mark">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 7.5A2.5 2.5 0 0 1 7.5 5H15v22H7.5A2.5 2.5 0 0 1 5 24.5v-17Z" />
+        <path d="M27 7.5A2.5 2.5 0 0 0 24.5 5H17v22h7.5a2.5 2.5 0 0 0 2.5-2.5v-17Z" />
+      </svg>
+    </div>
+    <div class="intro-brand">Made by <span>A9md1</span></div>
+    <div class="intro-sub">الاختبارات النهائية · الصف الحادي عشر العلمي</div>
+    <div class="intro-track"><div class="intro-bar"></div></div>
+    <button id="introSkip" type="button" class="intro-skip">تخطي</button>
+  </div>
+
+  <header>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button id="menuBtn" type="button" class="btn mobile-menu-btn" aria-label="القائمة">☰</button>
+      <button id="brandBtn" type="button" class="brand">الاختبارات النهائية</button>
+    </div>
+    <nav class="nav" id="topNav">
+      <button type="button" data-route="home">نظرة عامة</button>
+      <button type="button" data-route="schedule">الجدول</button>
+      <button type="button" data-route="math">المواد</button>
+      <button type="button" data-route="focus">التركيز</button>
+    </nav>
+    <div>
+      <button id="authBtn" type="button" class="btn btn-primary">مزامنة الحساب</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside id="sidebar"></aside>
+    <main>
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <input id="searchInput" class="input" type="search" placeholder="ابحث عن درس أو مادة..." style="min-width:210px;" />
+          <div class="seg" id="filterSeg">
+            <button type="button" data-filter="all">الكل</button>
+            <button type="button" data-filter="remaining">متبقي</button>
+            <button type="button" data-filter="done">مكتمل</button>
+          </div>
+        </div>
+        <div class="toolbar-group">
+          <span id="syncLabel" style="font-size:12px;color:var(--muted);">حفظ محلي</span>
+          <div class="seg" id="themeSeg">
+            <button type="button" data-theme="system">تلقائي</button>
+            <button type="button" data-theme="light">فاتح</button>
+            <button type="button" data-theme="dark">داكن</button>
+          </div>
+          <button id="openSettingsBtn" type="button" class="btn">الإعدادات</button>
+        </div>
+      </div>
+
+    <div id="authNotice" style="display:none;background:var(--surface);border:1px solid var(--danger);color:var(--danger);border-radius:10px;padding:10px 14px;font-size:12px;"></div>
+    <div id="view"></div>
+
+      <footer>
+        <span>الاختبارات النهائية — الصف الحادي عشر علمي</span>
+        <div style="display:flex;gap:12px;align-items:center;">
+          <button id="replayIntroBtn" type="button" style="background:none;border:0;color:var(--muted);cursor:pointer;padding:0;">عرض المقدمة</button>
+          <span>·</span>
+          <span>Made by A9md1</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div id="settingsModal" class="modal-back" style="display:none;">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="الإعدادات">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:16px;">الإعدادات ونقل الحفظ</strong>
+        <button id="closeSettingsBtn" type="button" class="btn">إغلاق</button>
+      </div>
+      <div>
+        <div style="font-weight:600;margin-bottom:6px;">استيراد حفظ قديم أو نسخة JSON</div>
+        <textarea id="importBox" class="input" dir="ltr" rows="3" placeholder='{"math:2:0":true,...}' style="width:100%;font-family:monospace;font-size:12px;"></textarea>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+          <button id="importMergeBtn" type="button" class="btn">دمج المكتمل</button>
+          <button id="importExactBtn" type="button" class="btn btn-primary">استبدال كامل</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;border-top:1px solid var(--border);padding-top:12px;">
+        <button id="exportJsonBtn" type="button" class="btn" style="flex:1;">تصدير JSON</button>
+        <button id="resetAllBtn" type="button" class="btn" style="flex:1;color:var(--danger);">تصفير الإحصائيات</button>
+      </div>
+      <div id="settingsMsg" style="font-size:12px;color:var(--ok);"></div>
+    </div>
+  </div>
+
+  <script>
+    const SUBJECTS = [{"id":"math","name":"الرياضيات","icon":"🧮","calloutTitle":"","calloutBody":"","examDate":"2026-12-20","examTime":"8:00–10:45","examDuration":"ساعتان وخمس وأربعون دقيقة","groups":[{"title":"الوحدة 1 · الأعداد الحقيقية","items":[{"key":"math:0:0","title":"الجذور والتعبيرات الجذرية","page":"1","defaultDone":true},{"key":"math:0:1","title":"الأسس النسبية","page":"9","defaultDone":true},{"key":"math:0:2","title":"حل المعادلات","page":"14","defaultDone":true}]},{"title":"الوحدة 2 · الدوال الحقيقية","items":[{"key":"math:1:0","title":"مجال الدالة","page":"21","defaultDone":false},{"key":"math:1:1","title":"الدوال التربيعية ونمذجتها","page":"26","defaultDone":false},{"key":"math:1:2","title":"الدوال التربيعية والقطوع المكافئة","page":"28","defaultDone":false},{"key":"math:1:3","title":"المعكوسات ودوال الجذر التربيعي","page":"34","defaultDone":false},{"key":"math:1:4","title":"حل المتباينات","page":"38","defaultDone":false}]},{"title":"الوحدة 3 · كثيرات الحدود","items":[{"key":"math:2:0","title":"دوال القوى ومعكوساتها","page":"47","defaultDone":false},{"key":"math:2:1","title":"الدوال الحدودية","page":"51","defaultDone":false},{"key":"math:2:2","title":"العوامل الخطية لكثيرات الحدود","page":"53","defaultDone":false},{"key":"math:2:3","title":"قسمة كثيرات الحدود","page":"56","defaultDone":false},{"key":"math:2:4","title":"حل معادلات كثيرات الحدود","page":"62","defaultDone":false}]},{"title":"الوحدة 4 · الدوال الأسية واللوغاريتمية","items":[{"key":"math:3:0","title":"استكشاف النماذج الأسية","page":"71","defaultDone":false},{"key":"math:3:1","title":"الدوال الأسية وتمثيلها بيانيا","page":"74","defaultDone":false},{"key":"math:3:2","title":"الدوال اللوغاريتمية وتمثيلها بيانيا","page":"79","defaultDone":false},{"key":"math:3:3","title":"خواص اللوغاريتمات","page":"84","defaultDone":false},{"key":"math:3:4","title":"المعادلات الأسية واللوغاريتمية","page":"87","defaultDone":false},{"key":"math:3:5","title":"اللوغاريتم الطبيعي","page":"94","defaultDone":false}]},{"title":"الوحدة 5 · المتجهات","items":[{"key":"math:4:0","title":"المتجه في المستوى","page":"98","defaultDone":true},{"key":"math:4:1","title":"جمع المتجهات وطرحها","page":"103","defaultDone":true},{"key":"math:4:2","title":"الضرب الداخلي","page":"107","defaultDone":true}]},{"title":"الوحدة 6 · الإحصاء","items":[{"key":"math:5:0","title":"المجتمع الإحصائي والمعاينة","page":"114","defaultDone":true},{"key":"math:5:1","title":"العينات","page":"117","defaultDone":true},{"key":"math:5:2","title":"القاعدة التجريبية","page":"121","defaultDone":true},{"key":"math:5:3","title":"القيمة المعيارية","page":"124","defaultDone":true}]}]},{"id":"islam","name":"التربية الإسلامية","icon":"🕌","calloutTitle":"","calloutBody":"","examDate":"2026-12-21","examTime":"8:00–10:15","examDuration":"ساعتان وربع","groups":[{"title":"01 · العقيدة","items":[{"key":"islam:0:0","title":"التمائم والطيرة","page":"1","defaultDone":true},{"key":"islam:0:1","title":"الكهانة والعرافة والتبرك","page":"4","defaultDone":true},{"key":"islam:0:2","title":"السحر","page":"9","defaultDone":true},{"key":"islam:0:3","title":"الظن بالله تعالى وأنواعه","page":"12","defaultDone":true}]},{"title":"02 · الحديث الشريف وعلومه","items":[{"key":"islam:1:0","title":"الصحيحان ومكانتهما","page":"14","defaultDone":true},{"key":"islam:1:1","title":"أصحاب السنن الأربعة (أبو داود…)","page":"17","defaultDone":true},{"key":"islam:1:2","title":"من كبائر الذنوب","page":"20","defaultDone":true}]},{"title":"03 · السيرة والتراجم","items":[{"key":"islam:2:0","title":"محمد صلى الله عليه وسلم ال…","page":"24","defaultDone":false},{"key":"islam:2:1","title":"شخصية الرسول صلى الله عليه…","page":"28","defaultDone":false},{"key":"islam:2:2","title":"الرسول صلى الله عليه وسلم ا…","page":"31","defaultDone":false}]},{"title":"04 · الفقه","items":[{"key":"islam:3:0","title":"أحكام الزواج في الإسلام","page":"34","defaultDone":false},{"key":"islam:3:1","title":"موانع الزواج","page":"37","defaultDone":false},{"key":"islam:3:2","title":"أسس اختيار الزوج والزوجة وح…","page":"39","defaultDone":false}]},{"title":"05 · التهذيب","items":[{"key":"islam:4:0","title":"القيم التربوية في الإسلام","page":"44","defaultDone":false},{"key":"islam:4:1","title":"الأخوة الإسلامية والحب في الله…","page":"47","defaultDone":false},{"key":"islam:4:2","title":"حسن اختيار الصديق الصالح","page":"50","defaultDone":false}]},{"title":"06 · الثقافة الإسلامية","items":[{"key":"islam:5:0","title":"الأسرة المسلمة بين الثوابت وا…","page":"53","defaultDone":false},{"key":"islam:5:1","title":"الدعوة إلى الله تعالى","page":"56","defaultDone":false},{"key":"islam:5:2","title":"وسطية الإسلام","page":"59","defaultDone":false}]},{"title":"07 · بنود إضافية","items":[{"key":"islam:6:0","title":"الأحاديث","page":"","defaultDone":false},{"key":"islam:6:1","title":"من القائل","page":"","defaultDone":false},{"key":"islam:6:2","title":"الفاينل","page":"","defaultDone":false}]}]},{"id":"chem","name":"الكيمياء","icon":"🔬","calloutTitle":"الله معك.","calloutBody":"","examDate":"2026-12-23","examTime":"8:00–10:15","examDuration":"ساعتان وربع","groups":[{"title":"01 · الوحدة الأولى: الإلكترونات في الذرة","items":[{"key":"chem:0:0","title":"الأفلاك الجزيئية","page":"1","defaultDone":true},{"key":"chem:0:1","title":"الأفلاك المهجنة","page":"12","defaultDone":true}]},{"title":"02 · الوحدة الثانية: المحاليل","items":[{"key":"chem:1:0","title":"الماء كمذيب قوي","page":"22","defaultDone":false},{"key":"chem:1:1","title":"المحاليل المائية","page":"24","defaultDone":false},{"key":"chem:1:2","title":"العوامل المؤثرة على الذوبانية …","page":"35","defaultDone":false},{"key":"chem:1:3","title":"تركيب المحاليل","page":"41","defaultDone":false},{"key":"chem:1:4","title":"الحسابات المتعلقة بالخواص ا…","page":"50","defaultDone":false}]},{"title":"03 · الوحدة الثالثة: الكيمياء الحرارية","items":[{"key":"chem:2:0","title":"التغيرات الحرارية","page":"62","defaultDone":false}]},{"title":"04 · بنود إضافية","items":[{"key":"chem:3:0","title":"الفاينل","page":"","defaultDone":false},{"key":"chem:3:1","title":"بنك الأسئلة","page":"","defaultDone":false}]}]},{"id":"arabic","name":"اللغة العربية","icon":"🗣️","calloutTitle":"الفصل الدراسي: 2026–2027","calloutBody":"تابع دروس اللغة العربية وبنود الفاينل من سجل المادة.","examDate":"2026-12-24","examTime":"8:00–10:15","examDuration":"ساعتان وربع","groups":[{"title":"01 · الدرس الأول: حديث النفر الثلاثة","items":[{"key":"arabic:0:0","title":"حديث النفر الثلاثة","page":"1","defaultDone":true},{"key":"arabic:0:1","title":"الثروة اللغوية","page":"7","defaultDone":true},{"key":"arabic:0:2","title":"التذوق الفني","page":"8","defaultDone":true},{"key":"arabic:0:3","title":"فنون البلاغة","page":"9","defaultDone":true},{"key":"arabic:0:4","title":"أولاً: الخبر والإنشاء","page":"9","defaultDone":true},{"key":"arabic:0:5","title":"ثانياً: الصورة التركيبية لجملة ا…","page":"12","defaultDone":true},{"key":"arabic:0:6","title":"ظرفا الزمان والمكان (المفعول…","page":"17","defaultDone":true}]},{"title":"02 · الدرس الثاني: كرم ومروءة","items":[{"key":"arabic:1:0","title":"كرم ومروءة (حاتم الطائي — ح…","page":"24","defaultDone":true},{"key":"arabic:1:1","title":"الثروة اللغوية","page":"33","defaultDone":true},{"key":"arabic:1:2","title":"التذوق الفني","page":"35","defaultDone":true},{"key":"arabic:1:3","title":"فنون البلاغة: أسلوب الأمر","page":"37","defaultDone":true},{"key":"arabic:1:4","title":"السلامة اللغوية، قواعد النحو و…","page":"40","defaultDone":true}]},{"title":"03 · الدرس الثالث: قرآن الفجر","items":[{"key":"arabic:2:0","title":"قرآن الفجر","page":"45","defaultDone":false},{"key":"arabic:2:1","title":"الثروة اللغوية","page":"52","defaultDone":false},{"key":"arabic:2:2","title":"التذوق الفني","page":"54","defaultDone":false},{"key":"arabic:2:3","title":"فنون البلاغة: أسلوب النهي","page":"56","defaultDone":false},{"key":"arabic:2:4","title":"قواعد النحو والصرف: التمييز","page":"59","defaultDone":false}]},{"title":"04 · الدرس الرابع: وقفة على السور","items":[{"key":"arabic:3:0","title":"وقفة على السور","page":"64","defaultDone":false},{"key":"arabic:3:1","title":"الثروة اللغوية","page":"71","defaultDone":false},{"key":"arabic:3:2","title":"التذوق الفني","page":"73","defaultDone":false},{"key":"arabic:3:3","title":"فنون البلاغة: الاستفهام","page":"76","defaultDone":false},{"key":"arabic:3:4","title":"السلامة اللغوية، قواعد النحو و…","page":"80","defaultDone":false}]},{"title":"05 · الدرس الخامس: خديجة بنت خويلد رضي الله عنها","items":[{"key":"arabic:4:0","title":"خديجة بنت خويلد رضي الله عنها","page":"90","defaultDone":false},{"key":"arabic:4:1","title":"الثروة اللغوية","page":"99","defaultDone":false},{"key":"arabic:4:2","title":"التذوق الفني","page":"101","defaultDone":false},{"key":"arabic:4:3","title":"فنون البلاغة: أسلوب النداء","page":"104","defaultDone":false},{"key":"arabic:4:4","title":"فنون البلاغة: أسلوب التمني","page":"107","defaultDone":false},{"key":"arabic:4:5","title":"السلامة اللغوية، قواعد النحو و…","page":"110","defaultDone":false},{"key":"arabic:4:6","title":"اسما الفاعل والمفعول وعملهما","page":"110","defaultDone":false}]},{"title":"06 · بنود إضافية","items":[{"key":"arabic:5:0","title":"التعبير","page":"","defaultDone":true},{"key":"arabic:5:1","title":"التلخيص","page":"","defaultDone":true},{"key":"arabic:5:2","title":"وحدة التدريبات الإضافية","page":"","defaultDone":false},{"key":"arabic:5:3","title":"حل نماذج فاينل","page":"","defaultDone":false}]}]},{"id":"physics","name":"الفيزياء","icon":"⚛️","calloutTitle":"ادرس وركز واستعن بالله.","calloutBody":"","examDate":"2026-12-27","examTime":"8:00–10:15","examDuration":"ساعتان وربع","groups":[{"title":"01 · حركة المقذوفات","items":[{"key":"physics:0:0","title":"الكميات العددية والكميات المتجهة","page":"1","defaultDone":false},{"key":"physics:0:1","title":"تحليل المتجهات","page":"11","defaultDone":false},{"key":"physics:0:2","title":"حركة القذيفة","page":"17","defaultDone":false}]},{"title":"02 · الحركة الدائرية","items":[{"key":"physics:1:0","title":"وصف الحركة الدائرية","page":"26","defaultDone":true},{"key":"physics:1:1","title":"القوة الجاذبية المركزية","page":"37","defaultDone":true}]},{"title":"03 · مركز الثقل ومركز الكتلة","items":[{"key":"physics:2:0","title":"مركز الثقل","page":"44","defaultDone":false},{"key":"physics:2:1","title":"مركز الكتلة","page":"48","defaultDone":false},{"key":"physics:2:2","title":"تحديد موضع مركز الكتلة (مر…","page":"50","defaultDone":false}]},{"title":"04 · بنود إضافية","items":[{"key":"physics:3:0","title":"الفاينل","page":"","defaultDone":false},{"key":"physics:3:1","title":"بنك الأسئلة","page":"","defaultDone":false}]}]},{"id":"geo","name":"الجيولوجيا","icon":"🏔️","calloutTitle":"الله ييسر ما يصعب.","calloutBody":"أدرج الفاينل وبنك الأسئلة ضمن المهام.","examDate":"2026-12-28","examTime":"8:00–10:15","examDuration":"ساعتان وربع","groups":[{"title":"01 · علم الأرض","items":[{"key":"geo:0:0","title":"مقدمة لعلم الأرض (الجيولوجيا)","page":"1","defaultDone":true}]},{"title":"02 · الأرض والكون","items":[{"key":"geo:1:0","title":"نشأة المجموعة الشمسية","page":"16","defaultDone":true}]},{"title":"03 · المعادن","items":[{"key":"geo:2:0","title":"تعريف المعادن","page":"20","defaultDone":true},{"key":"geo:2:1","title":"الخواص الفيزيائية للمعادن","page":"25","defaultDone":true},{"key":"geo:2:2","title":"الخواص البصرية","page":"26","defaultDone":true},{"key":"geo:2:3","title":"الخواص التماسكية","page":"32","defaultDone":true},{"key":"geo:2:4","title":"الخواص الكيميائية للمعادن","page":"40","defaultDone":true},{"key":"geo:2:5","title":"الشكل البلوري للمعادن","page":"43","defaultDone":true},{"key":"geo:2:6","title":"الخواص الخارجية للبلورات","page":"45","defaultDone":true},{"key":"geo:2:7","title":"التماثل البلوري","page":"46","defaultDone":true}]},{"title":"04 · الصخور","items":[{"key":"geo:3:0","title":"تكون الصخور النارية","page":"58","defaultDone":true},{"key":"geo:3:1","title":"تركيب الصخور النارية","page":"61","defaultDone":true},{"key":"geo:3:2","title":"أنسجة الصخور النارية","page":"72","defaultDone":true},{"key":"geo:3:3","title":"أنواع النسيج في الصخور النارية","page":"73","defaultDone":true},{"key":"geo:3:4","title":"منشأ الصخور الرسوبية","page":"80","defaultDone":true},{"key":"geo:3:5","title":"أنواع الصخور الرسوبية","page":"81","defaultDone":false},{"key":"geo:3:6","title":"التراكيب الأولية للصخور الرسو…","page":"92","defaultDone":false},{"key":"geo:3:7","title":"بيئات الصخور الرسوبية","page":"101","defaultDone":false},{"key":"geo:3:8","title":"التحول","page":"107","defaultDone":false},{"key":"geo:3:9","title":"أنواع النسيج في الصخور المتحولة","page":"112","defaultDone":false}]},{"title":"05 · التحرك الكتلي","items":[{"key":"geo:4:0","title":"التحرك الكتلي","page":"122","defaultDone":false},{"key":"geo:4:1","title":"العوامل المحفزة لعمليات التح…","page":"123","defaultDone":false},{"key":"geo:4:2","title":"تصنيف عمليات التحرك الكتلي","page":"124","defaultDone":false}]},{"title":"06 · بنود إضافية","items":[{"key":"geo:5:0","title":"بنك أسئلة","page":"","defaultDone":false},{"key":"geo:5:1","title":"فاينل","page":"","defaultDone":false}]}]},{"id":"bio","name":"الأحياء","icon":"🌿","calloutTitle":"خطة مذاكرة الأحياء","calloutBody":"ركز على فهم المفاهيم والمصطلحات، وتابع إنجاز الفاينل في سجل المادة.","examDate":"2026-12-30","examTime":"8:00–10:15","examDuration":"ساعتان وربع","groups":[{"title":"01 · الوحدة الأولى: علم النباتات · الفصل الأول: التغذية","items":[{"key":"bio:0:0","title":"مهمة 1","page":"","defaultDone":true},{"key":"bio:0:1","title":"مهمة 2","page":"","defaultDone":true}]},{"title":"02 · الوحدة الثانية: علم الوراثة · الفصل الأول: أساسيات","items":[{"key":"bio:1:0","title":"الأنماط الوراثية","page":"48","defaultDone":true},{"key":"bio:1:1","title":"مبادئ علم الوراثة","page":"53","defaultDone":true},{"key":"bio:1:2","title":"دراسة توارث الصفات في الإنسان","page":"64","defaultDone":false},{"key":"bio:1:3","title":"ارتباط الجينات (الارتباط والعبور)","page":"68","defaultDone":false},{"key":"bio:1:4","title":"الوراثة والجنس","page":"72","defaultDone":false}]},{"title":"03 · بنود إضافية","items":[{"key":"bio:2:0","title":"الفاينل","page":"","defaultDone":false},{"key":"bio:2:1","title":"بنك الأسئلة","page":"","defaultDone":false}]}]},{"id":"english","name":"اللغة الإنجليزية","icon":"🗨️","calloutTitle":"","calloutBody":"","examDate":"2026-12-31","examTime":"8:00–11:15","examDuration":"ثلاث ساعات وربع","groups":[{"title":"Extra Items","items":[{"key":"english:0:0","title":"Summary Making","page":"80","defaultDone":false},{"key":"english:0:1","title":"Final","page":"","defaultDone":false},{"key":"english:0:2","title":"Writing","page":"","defaultDone":true}]},{"title":"Unit 1 · Festivals & Occasions","items":[{"key":"english:1:0","title":"Setbook","page":"13","defaultDone":true},{"key":"english:1:1","title":"Modals","page":"15","defaultDone":true},{"key":"english:1:2","title":"Intensifiers","page":"16","defaultDone":true},{"key":"english:1:3","title":"Phrasal Verbs with “Go”","page":"17","defaultDone":true}]},{"title":"Unit 2 · Family Celebrations","items":[{"key":"english:2:0","title":"Setbook","page":"28","defaultDone":true},{"key":"english:2:1","title":"Past Perfect Simple","page":"29","defaultDone":true},{"key":"english:2:2","title":"Inversion in the Past Perfect","page":"30","defaultDone":true}]},{"title":"Unit 3 · Meeting Places","items":[{"key":"english:3:0","title":"Setbook","page":"40","defaultDone":true},{"key":"english:3:1","title":"If Conditional","page":"42","defaultDone":true}]},{"title":"Unit 4 · Communicating","items":[{"key":"english:4:0","title":"Setbook","page":"51","defaultDone":true},{"key":"english:4:1","title":"Correlative Conjunctions","page":"53","defaultDone":true},{"key":"english:4:2","title":"Subordinate Conjunctions","page":"54","defaultDone":true},{"key":"english:4:3","title":"Articles","page":"54","defaultDone":true},{"key":"english:4:4","title":"Quantity Words","page":"55","defaultDone":true},{"key":"english:4:5","title":"Much/Many","page":"55","defaultDone":true}]},{"title":"Unit 5 · Writing","items":[{"key":"english:5:0","title":"Setbook","page":"62","defaultDone":true},{"key":"english:5:1","title":"Present Perfect Simple","page":"63","defaultDone":true},{"key":"english:5:2","title":"Present Perfect Continuous","page":"64","defaultDone":true}]},{"title":"Unit 6 · On the Phone","items":[{"key":"english:6:0","title":"Setbook","page":"71","defaultDone":true},{"key":"english:6:1","title":"Tag Question","page":"72","defaultDone":true},{"key":"english:6:2","title":"The Imperatives","page":"73","defaultDone":true}]}]}];
+    const SCHEDULE = [{"day":"الأحد","date":"2026/12/20","isoDate":"2026-12-20","time":"8:00–10:45","duration":"ساعتان وخمس وأربعون دقيقة","subjectName":"الرياضيات","subjectId":"math"},{"day":"الاثنين","date":"2026/12/21","isoDate":"2026-12-21","time":"8:00–10:15","duration":"ساعتان وربع","subjectName":"التربية الإسلامية","subjectId":"islam"},{"day":"الثلاثاء","date":"2026/12/22","isoDate":"2026-12-22","isRest":true},{"day":"الأربعاء","date":"2026/12/23","isoDate":"2026-12-23","time":"8:00–10:15","duration":"ساعتان وربع","subjectName":"الكيمياء","subjectId":"chem"},{"day":"الخميس","date":"2026/12/24","isoDate":"2026-12-24","time":"8:00–10:15","duration":"ساعتان وربع","subjectName":"اللغة العربية","subjectId":"arabic"},{"day":"الأحد","date":"2026/12/27","isoDate":"2026-12-27","time":"8:00–10:15","duration":"ساعتان وربع","subjectName":"الفيزياء","subjectId":"physics"},{"day":"الاثنين","date":"2026/12/28","isoDate":"2026-12-28","time":"8:00–10:15","duration":"ساعتان وربع","subjectName":"الجيولوجيا","subjectId":"geo"},{"day":"الثلاثاء","date":"2026/12/29","isoDate":"2026-12-29","isRest":true},{"day":"الأربعاء","date":"2026/12/30","isoDate":"2026-12-30","time":"8:00–10:15","duration":"ساعتان وربع","subjectName":"الأحياء","subjectId":"bio"},{"day":"الخميس","date":"2026/12/31","isoDate":"2026-12-31","time":"8:00–11:15","duration":"ثلاث ساعات وربع","subjectName":"اللغة الإنجليزية","subjectId":"english"}];
+    const ORDER = ["english","physics","geo","bio","arabic","islam","chem","math"];
+    const FB_CONFIG = {"apiKey":"AIzaSyBpGYwZZPj1bnYpFTxr3nuKTKgmtBeOaJI","authDomain":"gen-lang-client-0398557589.firebaseapp.com","projectId":"gen-lang-client-0398557589","storageBucket":"gen-lang-client-0398557589.firebasestorage.app","messagingSenderId":"1084607849453","appId":"1:1084607849453:web:a39259ffeebce3d3777de4","firestoreDatabaseId":"ai-studio-4e81a4b4-931d-40a4-baff-61b8a3ad0851"};
+
+    const LEGACY_KEY = 'study-tracker';
+    const V2_KEY = 'study-tracker-v2';
+
+    const byId = (id) => SUBJECTS.find((s) => s.id === id);
+    const validKeys = new Map();
+    SUBJECTS.forEach((s) => s.groups.forEach((g) => g.items.forEach((i) => validKeys.set(i.key, s.id))));
+
+    function emptyMap() {
+      const m = {};
+      SUBJECTS.forEach((s) => (m[s.id] = []));
+      return m;
+    }
+
+    function legacyDefaultsMap() {
+      const m = {};
+      SUBJECTS.forEach((s) => {
+        m[s.id] = s.groups.flatMap((g) => g.items).filter((i) => i.defaultDone).map((i) => i.key);
+      });
+      return m;
+    }
+
+    function readLegacyOverrides() {
+      try {
+        const raw = localStorage.getItem(LEGACY_KEY);
+        if (!raw) return null;
+        const obj = JSON.parse(raw);
+        return obj && typeof obj === 'object' ? obj : {};
+      } catch {
+        return null;
+      }
+    }
+
+    function applyLegacy(overrides, base) {
+      const m = {};
+      SUBJECTS.forEach((s) => {
+        const set = new Set((base && base[s.id]) || []);
+        s.groups.forEach((g) => g.items.forEach((it) => {
+          if (it.key in overrides) {
+            if (overrides[it.key]) set.add(it.key);
+            else set.delete(it.key);
+          }
+        }));
+        m[s.id] = Array.from(set);
+      });
+      return m;
+    }
+
+    function loadState() {
+      const hasLegacy = localStorage.getItem(LEGACY_KEY) !== null;
+      const legacyObj = readLegacyOverrides() || {};
+      try {
+        const rawV2 = localStorage.getItem(V2_KEY);
+        if (rawV2) {
+          const parsed = JSON.parse(rawV2);
+          if (parsed && parsed.completedMap) {
+            return {
+              hasSave: true,
+              completedMap: Object.assign(emptyMap(), parsed.completedMap),
+              notes: parsed.notes || {},
+              customTasks: Array.isArray(parsed.customTasks) ? parsed.customTasks : [],
+              theme: (parsed.workspace && parsed.workspace.theme) || 'system',
+              focusMinutes: (parsed.workspace && parsed.workspace.totalFocusMinutes) || 0,
+              sessions: (parsed.workspace && parsed.workspace.sessionsCompleted) || 0,
+            };
+          }
+        }
+      } catch {}
+
+      if (hasLegacy) {
+        return {
+          hasSave: true,
+          completedMap: applyLegacy(legacyObj, legacyDefaultsMap()),
+          notes: {},
+          customTasks: [],
+          theme: 'system',
+          focusMinutes: 0,
+          sessions: 0,
+        };
+      }
+
+      return {
+        hasSave: false,
+        completedMap: emptyMap(),
+        notes: {},
+        customTasks: [],
+        theme: 'system',
+        focusMinutes: 0,
+        sessions: 0,
+      };
+    }
+
+    let state = loadState();
+    let route = (location.hash || '#home').slice(1) || 'home';
+    let search = '';
+    let filter = 'all';
+    let openUnits = {};
+    let focusLeft = 25 * 60;
+    let focusRunning = false;
+    let focusInterval = null;
+    let cloudSync = null;
+
+    function persist() {
+      state.hasSave = true;
+      try {
+        localStorage.setItem(V2_KEY, JSON.stringify({
+          completedMap: state.completedMap,
+          notes: state.notes,
+          customTasks: state.customTasks,
+          workspace: {
+            theme: state.theme,
+            dailyGoalMinutes: 120,
+            totalFocusMinutes: state.focusMinutes,
+            sessionsCompleted: state.sessions,
+            streakDays: state.sessions > 0 ? 1 : 0,
+            lastStudyDate: '',
+          },
+        }));
+      } catch {}
+    }
+
+    function applyTheme() {
+      const dark = state.theme === 'dark' || (state.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.querySelectorAll('#themeSeg button').forEach((b) => b.classList.toggle('active', b.dataset.theme === state.theme));
+    }
+
+    function daysUntil(iso) {
+      const now = new Date();
+      const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const [y, m, d] = iso.split('-').map(Number);
+      return Math.round((new Date(y, m - 1, d).getTime() - t0) / 86400000);
+    }
+
+    function countdownLabel(d) {
+      if (d < 0) return 'انتهى';
+      if (d === 0) return 'اليوم';
+      if (d === 1) return 'غدًا';
+      if (d === 2) return 'بعد يومين';
+      if (d <= 10) return 'بعد ' + d + ' أيام';
+      return 'بعد ' + d + ' يومًا';
+    }
+
+    function subjectStat(id) {
+      const s = byId(id);
+      const set = new Set(state.completedMap[id] || []);
+      const base = s.groups.flatMap((g) => g.items);
+      const extra = state.customTasks.filter((t) => t.subjectId === id);
+      const total = base.length + extra.length;
+      const done = base.filter((i) => set.has(i.key)).length + extra.filter((t) => t.done).length;
+      return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+    }
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function renderSidebar() {
+      const side = document.getElementById('sidebar');
+      side.innerHTML =
+        '<div class="side-label">مساحة العمل</div>' +
+        '<button type="button" class="side-btn ' + (route === 'home' ? 'active' : '') + '" data-nav="home"><span>نظرة عامة</span></button>' +
+        '<button type="button" class="side-btn ' + (route === 'schedule' ? 'active' : '') + '" data-nav="schedule"><span>جدول الامتحانات</span></button>' +
+        '<button type="button" class="side-btn ' + (route === 'focus' ? 'active' : '') + '" data-nav="focus"><span>مؤقت التركيز</span></button>' +
+        '<div class="side-label" style="margin-top:8px;">المواد الدراسية</div>' +
+        ORDER.map((id) => {
+          const s = byId(id); const st = subjectStat(id);
+          return '<button type="button" class="side-btn ' + (route === id ? 'active' : '') + '" data-nav="' + id + '"><span>' + s.icon + ' ' + esc(s.name) + '</span><span class="mono" style="font-size:12px;color:var(--muted);">' + st.pct + '%</span></button>';
+        }).join('');
+    }
+
+    function renderScheduleHtml() {
+      return '<div class="table-wrap"><table><thead><tr><th>اليوم والتاريخ</th><th>المادة</th><th>الوقت</th><th>العد التنازلي</th><th>الجاهزية</th></tr></thead><tbody>' +
+        SCHEDULE.map((r) => {
+          if (r.isRest) {
+            return '<tr class="rest"><td class="tabular">' + esc(r.day + ' ' + r.date) + '</td><td>يوم راحة ومراجعة</td><td>—</td><td>—</td><td>—</td></tr>';
+          }
+          const st = subjectStat(r.subjectId);
+          const d = daysUntil(r.isoDate);
+          return '<tr class="clickable" data-nav="' + r.subjectId + '"><td class="tabular">' + esc(r.day + ' ' + r.date) + '</td><td><strong>' + esc(r.subjectName) + '</strong></td><td class="mono">' + esc(r.time) + '</td><td class="tabular">' + countdownLabel(d) + '</td><td class="mono">' + st.pct + '%</td></tr>';
+        }).join('') +
+        '</tbody></table></div>';
+    }
+
+    function render() {
+      applyTheme();
+      renderSidebar();
+      document.querySelectorAll('#topNav button').forEach((b) => {
+        const r = b.dataset.route;
+        b.classList.toggle('active', r === route || (r === 'math' && Boolean(byId(route))));
+      });
+      document.querySelectorAll('#filterSeg button').forEach((b) => b.classList.toggle('active', b.dataset.filter === filter));
+
+      const view = document.getElementById('view');
+      const subj = byId(route);
+
+      if (route === 'schedule') {
+        view.innerHTML = '<h1 style="margin:0;font-size:24px;">جدول الامتحانات النهائية</h1>' + renderScheduleHtml();
+        return;
+      }
+
+      if (route === 'focus') {
+        const mm = String(Math.floor(focusLeft / 60)).padStart(2, '0');
+        const ss = String(focusLeft % 60).padStart(2, '0');
+        view.innerHTML =
+          '<div class="card" style="max-width:520px;margin:0 auto;text-align:center;">' +
+          '<h1 style="margin:0 0 8px;font-size:22px;">مؤقت التركيز والمذاكرة</h1>' +
+          '<div class="mono" style="font-size:56px;font-weight:700;margin:20px 0;">' + mm + ':' + ss + '</div>' +
+          '<div style="display:flex;justify-content:center;gap:10px;">' +
+          '<button type="button" id="focusToggleBtn" class="btn btn-primary">' + (focusRunning ? 'إيقاف مؤقت' : 'بدء الجلسة') + '</button>' +
+          '<button type="button" id="focusResetBtn" class="btn">إعادة ضبط</button>' +
+          '</div>' +
+          '<p style="margin-top:16px;font-size:13px;color:var(--muted);">إجمالي التركيز: <strong class="mono">' + state.focusMinutes + '</strong> دقيقة · الجلسات: <strong class="mono">' + state.sessions + '</strong></p>' +
+          '</div>';
+        return;
+      }
+
+      if (subj) {
+        const st = subjectStat(subj.id);
+        const set = new Set(state.completedMap[subj.id] || []);
+        const q = search.trim().toLowerCase();
+        const extra = state.customTasks.filter((t) => t.subjectId === subj.id);
+
+        let html =
+          '<div><button type="button" class="btn" data-nav="home">← العودة للرئيسية</button></div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">' +
+          '<h1 style="margin:0;font-size:26px;">' + subj.icon + ' ' + esc(subj.name) + '</h1>' +
+          '<div class="mono" style="font-size:15px;font-weight:700;">' + st.pct + '% (' + st.done + '/' + st.total + ')</div>' +
+          '</div>' +
+          (subj.calloutTitle ? '<div class="callout"><strong>' + esc(subj.calloutTitle) + '</strong>' + (subj.calloutBody ? '<div>' + esc(subj.calloutBody) + '</div>' : '') + '</div>' : '');
+
+        html += subj.groups.map((g, gi) => {
+          const uKey = subj.id + ':' + gi;
+          const isOpen = openUnits[uKey] !== false;
+          const items = g.items.filter((it) => {
+            const d = set.has(it.key);
+            if (filter === 'remaining' && d) return false;
+            if (filter === 'done' && !d) return false;
+            if (q && !it.title.toLowerCase().includes(q)) return false;
+            return true;
+          });
+          if ((q || filter !== 'all') && items.length === 0) return '';
+          const gDone = g.items.filter((i) => set.has(i.key)).length;
+          return '<div class="table-wrap">' +
+            '<div class="unit-head">' +
+            '<button type="button" class="unit-toggle" data-unit="' + uKey + '">' + (isOpen ? '▾ ' : '◂ ') + esc(g.title) + ' <span class="mono" style="color:var(--muted);font-weight:400;">(' + gDone + '/' + g.items.length + ')</span></button>' +
+            '<button type="button" class="btn" data-bulk="' + uKey + '" data-mark="' + (gDone === g.items.length ? '0' : '1') + '">' + (gDone === g.items.length ? 'إلغاء الكل' : 'تحديد الكل') + '</button>' +
+            '</div>' +
+            (isOpen ? '<table><tbody>' + items.map((it) => {
+              const d = set.has(it.key);
+              return '<tr><td class="' + (d ? 'done-text' : '') + '">' + esc(it.title) + '</td><td class="mono" style="width:70px;color:var(--muted);">' + esc(it.page || '—') + '</td><td style="width:54px;text-align:center;"><input type="checkbox" data-task="' + it.key + '" data-subj="' + subj.id + '" ' + (d ? 'checked' : '') + ' /></td></tr>';
+            }).join('') + '</tbody></table>' : '') +
+            '</div>';
+        }).join('');
+
+        html +=
+          '<div class="card">' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+          '<input id="newTaskInput" class="input" placeholder="إضافة مهمة جديدة لهذه المادة..." style="flex:1;min-width:200px;" />' +
+          '<button type="button" id="addCustomTaskBtn" data-subj="' + subj.id + '" class="btn btn-primary">إضافة</button>' +
+          '</div>' +
+          (extra.length ? '<table style="margin-top:12px;"><tbody>' + extra.map((t) =>
+            '<tr><td class="' + (t.done ? 'done-text' : '') + '">' + esc(t.title) + '</td><td style="width:54px;text-align:center;"><input type="checkbox" data-ctask="' + t.id + '" ' + (t.done ? 'checked' : '') + ' /></td><td style="width:50px;"><button type="button" class="btn" data-delctask="' + t.id + '">حذف</button></td></tr>'
+          ).join('') + '</tbody></table>' : '') +
+          '</div>' +
+          '<div class="card"><div style="font-weight:600;margin-bottom:6px;">ملاحظات المادة</div><textarea id="noteInput" data-subj="' + subj.id + '" class="input notes" placeholder="اكتب ملاحظاتك هنا...">' + esc(state.notes[subj.id] || '') + '</textarea></div>';
+
+        view.innerHTML = html;
+        return;
+      }
+
+      // Overview
+      let totalDone = 0, totalAll = 0;
+      ORDER.forEach((id) => { const st = subjectStat(id); totalDone += st.done; totalAll += st.total; });
+      const totalPct = totalAll ? Math.round((totalDone / totalAll) * 100) : 0;
+      const nextExam = SCHEDULE.find((r) => !r.isRest && daysUntil(r.isoDate) >= 0);
+
+      let searchHtml = '';
+      if (search.trim()) {
+        const q = search.trim().toLowerCase();
+        const hits = [];
+        ORDER.forEach((id) => {
+          const s = byId(id);
+          const set = new Set(state.completedMap[id] || []);
+          s.groups.forEach((g) => g.items.forEach((it) => {
+            const d = set.has(it.key);
+            if (filter === 'remaining' && d) return;
+            if (filter === 'done' && !d) return;
+            if (it.title.toLowerCase().includes(q) || s.name.toLowerCase().includes(q)) {
+              hits.push({ s, it, d });
+            }
+          }));
+        });
+        searchHtml = '<div class="table-wrap"><div class="unit-head">نتائج البحث (' + hits.length + ')</div><table><tbody>' +
+          hits.slice(0, 35).map((h) => '<tr><td class="' + (h.d ? 'done-text' : '') + '">' + esc(h.it.title) + ' <span style="font-size:12px;color:var(--muted);">· ' + h.s.icon + ' ' + esc(h.s.name) + '</span></td><td style="width:54px;text-align:center;"><input type="checkbox" data-task="' + h.it.key + '" data-subj="' + h.s.id + '" ' + (h.d ? 'checked' : '') + ' /></td></tr>').join('') +
+          '</tbody></table></div>';
+      }
+
+      view.innerHTML =
+        '<div><div style="font-size:12px;color:var(--muted);">الصف الحادي عشر العلمي · 2026/2027 · Made by A9md1</div><h1 style="margin:6px 0 6px;font-size:26px;">متابعة إنجاز الاختبارات النهائية</h1><p style="margin:0;color:var(--muted);max-width:660px;">مرحبًا بك في متتبع المذاكرة (Made by A9md1) — تابع دروسك وجدول الامتحانات وجلسات التركيز بسهولة.</p></div>' +
+        searchHtml +
+        '<div class="kpis">' +
+          '<div class="card"><div class="kpi-label">الإنجاز الكلي</div><div class="kpi-val mono">' + totalPct + '%</div><div class="bar-bg"><div class="bar-fill" style="width:' + totalPct + '%"></div></div></div>' +
+          '<div class="card"><div class="kpi-label">الاختبار القادم</div><div class="kpi-val" style="font-size:19px;">' + (nextExam ? esc(nextExam.subjectName) : 'انتهت الاختبارات') + '</div><div style="font-size:12px;color:var(--warn);">' + (nextExam ? countdownLabel(daysUntil(nextExam.isoDate)) + ' · ' + nextExam.date : '') + '</div></div>' +
+          '<div class="card"><div class="kpi-label">المهام المكتملة</div><div class="kpi-val mono">' + totalDone + ' / ' + totalAll + '</div></div>' +
+          '<div class="card"><div class="kpi-label">وقت التركيز</div><div class="kpi-val mono">' + state.focusMinutes + ' د</div></div>' +
+        '</div>' +
+        '<h2 style="margin:4px 0 0;font-size:18px;">إنجاز المواد الدراسية</h2>' +
+        '<div class="table-wrap"><table><thead><tr><th>المادة</th><th>الإنجاز</th><th>المكتمل</th><th>الإجمالي</th></tr></thead><tbody>' +
+        ORDER.map((id) => {
+          const s = byId(id); const st = subjectStat(id);
+          return '<tr class="clickable" data-nav="' + id + '"><td><strong>' + s.icon + ' ' + esc(s.name) + '</strong></td><td><div style="display:flex;align-items:center;gap:10px;"><span class="mono" style="width:36px;">' + st.pct + '%</span><div class="bar-bg" style="flex:1;max-width:120px;margin:0;"><div class="bar-fill ' + (st.pct === 100 ? 'ok' : '') + '" style="width:' + st.pct + '%"></div></div></div></td><td class="mono">' + st.done + '</td><td class="mono">' + st.total + '</td></tr>';
+        }).join('') +
+        '</tbody></table></div>' +
+        '<h2 style="margin:4px 0 0;font-size:18px;">جدول الامتحانات النهائية</h2>' +
+        renderScheduleHtml();
+    }
+
+    function navigate(next) {
+      route = next;
+      location.hash = '#' + next;
+      document.getElementById('sidebar').classList.remove('open');
+      render();
+      scrollTo(0, 0);
+    }
+
+    document.addEventListener('click', (e) => {
+      const navEl = e.target.closest('[data-nav],[data-route]');
+      if (navEl) {
+        navigate(navEl.dataset.nav || navEl.dataset.route);
+        return;
+      }
+      const unitBtn = e.target.closest('[data-unit]');
+      if (unitBtn) {
+        const k = unitBtn.dataset.unit;
+        openUnits[k] = openUnits[k] === false;
+        render();
+        return;
+      }
+      const bulkBtn = e.target.closest('[data-bulk]');
+      if (bulkBtn) {
+        const [sid, gi] = bulkBtn.dataset.bulk.split(':');
+        const mark = bulkBtn.dataset.mark === '1';
+        const set = new Set(state.completedMap[sid] || []);
+        byId(sid).groups[Number(gi)].items.forEach((i) => mark ? set.add(i.key) : set.delete(i.key));
+        state.completedMap[sid] = Array.from(set);
+        persist();
+        if (cloudSync) cloudSync.saveSubject(sid);
+        render();
+        return;
+      }
+      if (e.target.id === 'addCustomTaskBtn') {
+        const sid = e.target.dataset.subj;
+        const inp = document.getElementById('newTaskInput');
+        if (inp && inp.value.trim()) {
+          const t = { id: 'task_' + Date.now(), subjectId: sid, title: inp.value.trim().slice(0, 200), done: false };
+          state.customTasks.push(t);
+          persist();
+          if (cloudSync) cloudSync.saveCustomTask(t);
+          render();
+        }
+        return;
+      }
+      const delBtn = e.target.closest('[data-delctask]');
+      if (delBtn) {
+        const tid = delBtn.dataset.delctask;
+        state.customTasks = state.customTasks.filter((t) => t.id !== tid);
+        persist();
+        if (cloudSync) cloudSync.deleteCustomTask(tid);
+        render();
+        return;
+      }
+      if (e.target.id === 'focusToggleBtn') {
+        if (focusRunning) {
+          clearInterval(focusInterval);
+          focusRunning = false;
+        } else {
+          focusRunning = true;
+          focusInterval = setInterval(() => {
+            focusLeft--;
+            if (focusLeft <= 0) {
+              clearInterval(focusInterval);
+              focusRunning = false;
+              focusLeft = 25 * 60;
+              state.focusMinutes += 25;
+              state.sessions += 1;
+              persist();
+            }
+            render();
+          }, 1000);
+        }
+        render();
+        return;
+      }
+      if (e.target.id === 'focusResetBtn') {
+        clearInterval(focusInterval);
+        focusRunning = false;
+        focusLeft = 25 * 60;
+        render();
+        return;
+      }
+      const filterBtn = e.target.closest('#filterSeg button');
+      if (filterBtn) { filter = filterBtn.dataset.filter; render(); return; }
+      const themeBtn = e.target.closest('#themeSeg button');
+      if (themeBtn) { state.theme = themeBtn.dataset.theme; persist(); applyTheme(); return; }
+    });
+
+    document.addEventListener('change', (e) => {
+      const t = e.target;
+      if (t.dataset && t.dataset.task) {
+        const sid = t.dataset.subj;
+        const set = new Set(state.completedMap[sid] || []);
+        if (t.checked) set.add(t.dataset.task); else set.delete(t.dataset.task);
+        state.completedMap[sid] = Array.from(set);
+        persist();
+        if (cloudSync) cloudSync.saveSubject(sid);
+        render();
+      } else if (t.dataset && t.dataset.ctask) {
+        const item = state.customTasks.find((x) => x.id === t.dataset.ctask);
+        if (item) {
+          item.done = t.checked;
+          persist();
+          if (cloudSync) cloudSync.saveCustomTask(item);
+          render();
+        }
+      } else if (t.id === 'noteInput') {
+        const sid = t.dataset.subj;
+        state.notes[sid] = t.value.slice(0, 2000);
+        persist();
+        if (cloudSync) cloudSync.saveSubject(sid);
+      }
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => { search = e.target.value; render(); });
+    document.getElementById('brandBtn').addEventListener('click', () => navigate('home'));
+    document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+    document.getElementById('openSettingsBtn').addEventListener('click', () => { document.getElementById('settingsModal').style.display = 'flex'; });
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => { document.getElementById('settingsModal').style.display = 'none'; });
+
+    function runImport(exact) {
+      const box = document.getElementById('importBox');
+      const msg = document.getElementById('settingsMsg');
+      try {
+        const parsed = JSON.parse(box.value.trim());
+        if (parsed.completedMap) {
+          state.completedMap = Object.assign(emptyMap(), parsed.completedMap);
+          state.notes = parsed.notes || state.notes;
+          if (Array.isArray(parsed.customTasks)) state.customTasks = parsed.customTasks;
+        } else {
+          const imported = applyLegacy(parsed, legacyDefaultsMap());
+          if (exact) {
+            state.completedMap = imported;
+          } else {
+            SUBJECTS.forEach((s) => {
+              state.completedMap[s.id] = Array.from(new Set([...(state.completedMap[s.id] || []), ...imported[s.id]]));
+            });
+          }
+        }
+        persist();
+        render();
+        msg.textContent = 'تم الاستيراد والحفظ بنجاح.';
+      } catch {
+        msg.textContent = 'تعذر قراءة البيانات. تأكد من صحة JSON.';
+      }
+    }
+
+    document.getElementById('importMergeBtn').addEventListener('click', () => runImport(false));
+    document.getElementById('importExactBtn').addEventListener('click', () => runImport(true));
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([localStorage.getItem(V2_KEY) || JSON.stringify({ completedMap: state.completedMap })], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'study-tracker-backup.json'; a.click();
+      URL.revokeObjectURL(url);
+    });
+    document.getElementById('resetAllBtn').addEventListener('click', () => {
+      state.completedMap = emptyMap(); state.notes = {}; state.customTasks = []; state.focusMinutes = 0; state.sessions = 0;
+      persist(); render();
+      document.getElementById('settingsMsg').textContent = 'تم تصفير الإحصائيات.';
+    });
+
+    function startIntro() {
+      const el = document.getElementById('intro');
+      el.classList.remove('hidden', 'closing');
+      setTimeout(() => el.classList.add('closing'), 1400);
+      setTimeout(() => el.classList.add('hidden'), 1750);
+    }
+    document.getElementById('introSkip').addEventListener('click', () => {
+      const el = document.getElementById('intro');
+      el.classList.add('closing');
+      setTimeout(() => el.classList.add('hidden'), 200);
+    });
+    document.getElementById('replayIntroBtn').addEventListener('click', startIntro);
+    startIntro();
+    render();
+    window.addEventListener('hashchange', () => { route = (location.hash || '#home').slice(1) || 'home'; render(); });
+
+    const authBtnEl = document.getElementById('authBtn');
+    const syncLabelEl = document.getElementById('syncLabel');
+    const authNoticeEl = document.getElementById('authNotice');
+    let triggerCloudAuth = null;
+    let authLoadError = false;
+
+    function showAuthNotice(text) {
+      if (!authNoticeEl) return;
+      authNoticeEl.textContent = text;
+      authNoticeEl.style.display = 'block';
+    }
+    function hideAuthNotice() {
+      if (!authNoticeEl) return;
+      authNoticeEl.textContent = '';
+      authNoticeEl.style.display = 'none';
+    }
+
+    if (authBtnEl) {
+      authBtnEl.addEventListener('click', () => {
+        hideAuthNotice();
+        if (!location.protocol.startsWith('http')) {
+          showAuthNotice('المزامنة السحابية عبر Google تتطلب فتح الصفحة عبر رابط HTTP/HTTPS (مثل GitHub Pages). الحفظ المحلي يعمل تلقائيًا الآن على جهازك.');
+          return;
+        }
+        if (authLoadError) {
+          showAuthNotice('تعذر تحميل خدمة المزامنة السحابية. تحقق من الاتصال بالإنترنت ثم أعد المحاولة.');
+          return;
+        }
+        if (!triggerCloudAuth) {
+          showAuthNotice('جارٍ تهيئة المزامنة، أعد المحاولة بعد لحظة...');
+          return;
+        }
+        void triggerCloudAuth();
+      });
+    }
+
+    // Optional Firebase cloud sync when served over HTTP/HTTPS
+    if (location.protocol.startsWith('http')) {
+      (async () => {
+        try {
+          const [{ initializeApp }, { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }, { getFirestore, doc, getDoc, setDoc, updateDoc, collection, query, where, limit, onSnapshot, serverTimestamp, deleteDoc }] = await Promise.all([
+            import('https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js'),
+          ]);
+          const app = initializeApp(FB_CONFIG);
+          const auth = getAuth(app);
+          const db = getFirestore(app, FB_CONFIG.firestoreDatabaseId);
+          let currentUid = null;
+          let unsubs = [];
+
+          triggerCloudAuth = async () => {
+            if (authBtnEl) authBtnEl.disabled = true;
+            try {
+              if (currentUid) {
+                await signOut(auth);
+              } else {
+                const provider = new GoogleAuthProvider();
+                provider.setCustomParameters({ prompt: 'select_account' });
+                await signInWithPopup(auth, provider);
+              }
+            } catch (err) {
+              const code = err && err.code ? String(err.code) : '';
+              if (code === 'auth/popup-blocked') {
+                showAuthNotice('حظر المتصفح نافذة تسجيل الدخول. اسمح بالنوافذ المنبثقة ثم أعد المحاولة.');
+              } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+                showAuthNotice('أُغلقت نافذة تسجيل الدخول قبل إتمامها.');
+              } else if (code === 'auth/unauthorized-domain') {
+                showAuthNotice('هذا النطاق (' + location.hostname + ') غير مضاف في النطاقات المصرح بها داخل إعدادات Firebase Auth.');
+              } else {
+                showAuthNotice('تعذر تسجيل الدخول عبر Google' + (code ? ' (' + code + ')' : '') + '. حاول مرة أخرى.');
+              }
+            } finally {
+              if (authBtnEl) authBtnEl.disabled = false;
+            }
+          };
+
+          onAuthStateChanged(auth, async (u) => {
+            unsubs.forEach((fn) => fn()); unsubs = [];
+            currentUid = u ? u.uid : null;
+            if (authBtnEl) authBtnEl.textContent = u ? (u.displayName || 'تسجيل الخروج') : 'مزامنة الحساب';
+            if (syncLabelEl) syncLabelEl.textContent = u ? 'مزامنة سحابية نشطة' : 'حفظ محلي';
+            if (u) hideAuthNotice();
+            if (!u || !u.emailVerified) { cloudSync = null; return; }
+
+            const userRef = doc(db, 'users', u.uid);
+            const userSnap = await getDoc(userRef);
+            if (!userSnap.exists()) {
+              await setDoc(userRef, {
+                ownerId: u.uid, theme: state.theme, dailyGoalMinutes: 120,
+                totalFocusMinutes: state.focusMinutes, sessionsCompleted: state.sessions,
+                streakDays: 0, lastStudyDate: '', createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
+              });
+              for (const s of SUBJECTS) {
+                await setDoc(doc(db, 'users', u.uid, 'subjectProgress', s.id), {
+                  ownerId: u.uid, subjectId: s.id, completedKeys: state.completedMap[s.id] || [],
+                  note: (state.notes[s.id] || '').slice(0, 2000), updatedAt: serverTimestamp(),
+                });
+              }
+            }
+
+            cloudSync = {
+              saveSubject: async (sid) => {
+                const ref = doc(db, 'users', u.uid, 'subjectProgress', sid);
+                const snap = await getDoc(ref);
+                if (snap.exists()) {
+                  await updateDoc(ref, { completedKeys: state.completedMap[sid] || [], note: (state.notes[sid] || '').slice(0, 2000), updatedAt: serverTimestamp() });
+                } else {
+                  await setDoc(ref, { ownerId: u.uid, subjectId: sid, completedKeys: state.completedMap[sid] || [], note: (state.notes[sid] || '').slice(0, 2000), updatedAt: serverTimestamp() });
+                }
+              },
+              saveCustomTask: async (t) => {
+                const ref = doc(db, 'users', u.uid, 'customTasks', t.id);
+                const snap = await getDoc(ref);
+                if (snap.exists()) {
+                  await updateDoc(ref, { done: Boolean(t.done), updatedAt: serverTimestamp() });
+                } else {
+                  await setDoc(ref, { ownerId: u.uid, subjectId: t.subjectId, groupTitle: 'مهام مخصصة', title: t.title.slice(0, 200), page: '', done: Boolean(t.done), createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+                }
+              },
+              deleteCustomTask: async (tid) => { await deleteDoc(doc(db, 'users', u.uid, 'customTasks', tid)); }
+            };
+
+            unsubs.push(onSnapshot(query(collection(db, 'users', u.uid, 'subjectProgress'), where('ownerId', '==', u.uid), limit(20)), (snap) => {
+              snap.docs.forEach((d) => {
+                const data = d.data();
+                state.completedMap[d.id] = Array.isArray(data.completedKeys) ? data.completedKeys : [];
+                state.notes[d.id] = data.note || '';
+              });
+              render();
+            }));
+          });
+        } catch {
+          authLoadError = true;
+        }
+      })();
+    }
+  </script>
+</body>
+</html>
